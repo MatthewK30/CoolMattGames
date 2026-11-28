@@ -42,7 +42,7 @@ const GAMES = [
   {
     id: 'drift-heist',
     name: 'DRIFT HEIST',
-    description: 'Open-world getaway driving across a 3 km neon coast ringed by snowy mountains — a New York-style downtown, waterfront towers, summit hills, a red-rock desert and an airfield. Drift for points, win street races, run deliveries and heists, and shake a 5-star police chase. Seven real-model cars (Aventador, GT-R, M3, 720S and more) with realistic engine sound to buy, paint and upgrade, a Spotify radio station, day–night and storms, and street props you can send flying.',
+    description: 'Open-world getaway driving across a 3 km neon coast ringed by snowy mountains — a New York-style downtown, waterfront towers, summit hills, a red-rock desert and an airfield. Drift for points, win street races, run deliveries and heists, and shake a 5-star police chase. Seven real-model cars (Aventador, GT-R, M3, 720S and more) with realistic engine sound to buy, paint and upgrade, a radio that streams real music videos, day–night and storms, and street props you can send flying.',
     url: 'https://doublea-digital.github.io/DriftHeist/',
     creator: 'AARUSH',
     tags: ['SOLO', 'RACING', '3D'],
