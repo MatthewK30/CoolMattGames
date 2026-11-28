@@ -40,6 +40,16 @@ const GAMES = [
     featured: false
   },
   {
+    id: 'drift-heist',
+    name: 'DRIFT HEIST',
+    description: 'Open-world getaway driving across a 3 km neon coast — a New York-style downtown, waterfront towers, summit hills, a red-rock desert and an airfield. Drift for points, win street races, run deliveries and heists, and shake a 5-star police chase. Seven real-model cars (Aventador, GT-R, M3, 720S and more) to buy, paint and upgrade, day–night and storms, and street props you can send flying.',
+    url: 'https://doublea-digital.github.io/DriftHeist/',
+    creator: 'AARUSH',
+    tags: ['SOLO', 'RACING', '3D'],
+    color: '#ff2d95',
+    featured: false
+  },
+  {
     id: 'block-blast',
     name: 'BLOCK BLAST',
     description: 'Drag blocks onto the 8×8 board and fill rows and columns to blast them away. Clear again within 3 moves to grow a combo multiplier — hit ×3 and the streak heart lights up and keeps burning as long as you keep clearing. Fair hands every time, harder pieces as your score climbs, All Clear bonuses, and your best score saved. Plays great on phone or desktop.',
