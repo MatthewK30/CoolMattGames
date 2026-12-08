@@ -122,7 +122,7 @@ const GAMES = [
   {
     id: 'borden-murders',
     name: 'THE BORDEN MURDERS',
-    description: 'A case-file book club page for Sarah Miller’s The Borden Murders. Follow the red-string timeline of the 1892 Fall River killings, flip open the suspect and witness files, examine old photos under a magnifier, then cast your own verdict on Lizzie Borden.',
+    description: 'Book club page for Sarah Miller’s The Borden Murders: a timeline of the 1892 Fall River killings, flip cards for everyone involved, period photos, discussion questions, and a song and documentary to go with the book.',
     url: 'https://coolmattgames.cool/borden-murders/',
     creator: 'AARUSH',
     tags: ['BOOK CLUB', 'MYSTERY', 'SCHOOL'],
