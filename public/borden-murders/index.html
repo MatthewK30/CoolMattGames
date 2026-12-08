@@ -4,288 +4,502 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Borden Murders — Book Club</title>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<meta name="description" content="Book club page for The Borden Murders: Lizzie Borden and the Trial of the Century by Sarah Miller.">
+<meta name="theme-color" content="#12100d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  body {
-    margin: 0;
-    background: #1c1814;
-    color: #2b241d;
-    font-family: "Libre Baskerville", Georgia, serif;
-    font-size: 17px;
-    line-height: 1.7;
+  :root{
+    --board:#12100d; --board-2:#1b1713; --paper:#efe6d2; --paper-2:#e3d6ba; --manila:#d8bf8a;
+    --ink:#1d1814; --muted:#6a5e50; --blood:#a3191a; --blood-hi:#d42a22; --tape:rgba(236,224,180,.72);
+    --type:"Special Elite","Courier New",monospace;
+    --serif:"Libre Baskerville",Georgia,serif;
+    --display:"Playfair Display",Georgia,serif;
+    --ease-out:cubic-bezier(.22,1,.36,1);
   }
-  h1, h2, h3 { font-family: "Special Elite", "Courier New", monospace; font-weight: normal; }
-  a { color: #8b1a1a; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--paper);font:17px/1.7 var(--serif);
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,190,110,.09), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 2px, transparent 2px 7px),
+      var(--board);
+    overflow-x:hidden;}
+  html{overflow-x:hidden}
+  a{color:var(--blood-hi)}
+  img{max-width:100%}
+  ::selection{background:var(--blood);color:#fff}
 
-  header {
-    text-align: center;
-    color: #efe6d2;
-    padding: 50px 20px 30px;
-  }
-  header h1 { font-size: 3.4rem; margin: 0; }
-  header p { font-style: italic; margin: 8px 0 0; color: #cbbfa8; }
+  /* Film grain */
+  body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.11;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain .9s steps(6) infinite;}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+  /* Vignette */
+  body::before{content:"";position:fixed;inset:0;z-index:99;pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.6) 100%);}
 
-  nav {
-    text-align: center;
-    padding: 12px;
-    background: #8b1a1a;
-  }
-  nav a {
-    color: #fff;
-    text-decoration: none;
-    margin: 0 10px;
-    font-family: "Special Elite", monospace;
-    display: inline-block;
-  }
-  nav a:hover { text-decoration: underline; }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
-  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+  /* ============ HERO ============ */
+  .hero{min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:56px;
+    padding:70px max(24px,calc((100vw - 1040px)/2)) 60px;position:relative;}
+  .lamp{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 30% 40%, rgba(255,184,92,.16), transparent 45%);
+    animation:flicker 5s infinite;}
+  @keyframes flicker{0%,100%{opacity:1}42%{opacity:1}43%{opacity:.55}44%{opacity:.95}46%{opacity:.7}47%{opacity:1}78%{opacity:.9}}
+  .hero-photo{position:relative;transform:rotate(-3deg);animation:drop 1.1s var(--ease-out) .2s both}
+  .hero-photo .polaroid{padding:14px 14px 56px}
+  .hero-photo .polaroid img{filter:grayscale(1) sepia(.35) contrast(1.15) brightness(.92)}
+  .hero-photo .scrawl{position:absolute;bottom:16px;left:20px;right:20px;font:1.05rem var(--type);color:var(--ink)}
+  @keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-12deg) scale(1.08)}to{opacity:1;transform:rotate(-3deg)}}
+  .case-no{font:.85rem var(--type);letter-spacing:.22em;color:var(--manila);opacity:0;animation:fade .6s ease .4s forwards}
+  .case-no span{background:var(--blood);color:#fff;padding:2px 8px;margin-left:8px}
+  h1{font:400 clamp(2.8rem,7.4vw,5.6rem)/1 var(--type);margin:.25em 0 .2em;color:var(--paper);letter-spacing:-.01em;
+    text-shadow:0 0 1px rgba(239,230,210,.6), 2px 2px 0 rgba(0,0,0,.4);}
+  h1 .ch{opacity:0;display:inline-block}
+  h1 .ch.on{opacity:1}
+  h1 .caret{display:inline-block;width:.08em;height:.85em;background:var(--blood-hi);margin-left:.06em;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .sub{font-style:italic;font-size:1.12rem;color:#cbbfa8;margin:0 0 26px;opacity:0;animation:fade .8s ease 2.2s forwards}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:fade .8s ease 2.5s forwards}
+  .facts span{font:.78rem var(--type);letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(239,230,210,.35);padding:6px 10px;color:#d9cdb4}
+  @keyframes fade{to{opacity:1}}
+  .stamp{position:absolute;top:-18px;right:-26px;font:900 1.35rem/1 var(--display);letter-spacing:.14em;color:var(--blood-hi);
+    border:4px double var(--blood-hi);padding:8px 14px;transform:rotate(12deg);z-index:3;background:rgba(18,16,13,.55);
+    opacity:0;animation:slam .45s cubic-bezier(.3,1.6,.6,1) 2.9s forwards;}
+  @keyframes slam{from{opacity:0;transform:rotate(12deg) scale(2.6)}to{opacity:.9;transform:rotate(12deg) scale(1)}}
+  .scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:.75rem var(--type);letter-spacing:.3em;color:#9c907b;
+    opacity:0;animation:fade 1s ease 3.4s forwards}
+  .scroll-cue::after{content:"";display:block;width:1px;height:34px;background:linear-gradient(var(--blood-hi),transparent);margin:8px auto 0;animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  @media (max-width:820px){.hero{grid-template-columns:1fr;gap:34px;padding-top:56px}.hero-photo{max-width:420px}.stamp{right:10px;top:-14px;font-size:1.1rem}}
 
-  section {
-    background: #efe6d2;
-    padding: 25px 35px;
-    margin: 30px 0;
-    border-radius: 4px;
-  }
-  section h2 {
-    font-size: 2rem;
-    margin-top: 0;
-    border-bottom: 2px solid #8b1a1a;
-    padding-bottom: 5px;
-  }
+  /* ============ NAV (folder tabs) ============ */
+  nav{position:sticky;top:0;z-index:50;background:rgba(18,16,13,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(216,191,138,.18)}
+  nav ul{list-style:none;margin:0 auto;padding:10px 24px 0;max-width:1040px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav a{display:block;white-space:nowrap;text-decoration:none;font:.8rem var(--type);letter-spacing:.08em;color:#bfb29a;
+    padding:7px 14px 8px;border-radius:6px 6px 0 0;background:rgba(216,191,138,.07);transition:background .2s,color .2s,transform .2s var(--ease-out)}
+  nav a:hover{color:var(--ink);background:var(--manila);transform:translateY(-2px)}
+  nav a.active{color:var(--ink);background:var(--manila)}
 
-  /* photos */
-  figure { margin: 15px 0; }
-  figure img {
-    width: 100%;
-    border: 6px solid #fff;
-    box-shadow: 0 3px 8px rgba(0,0,0,.35);
-  }
-  figcaption { font-size: .8rem; color: #6a5e50; margin-top: 6px; }
-  .row { display: flex; gap: 30px; align-items: flex-start; }
-  .row figure { flex: 0 0 240px; margin-top: 0; }
+  /* ============ SECTIONS ============ */
+  section{padding:96px 0 20px;position:relative}
+  .label{font:.78rem var(--type);letter-spacing:.3em;color:var(--blood-hi);text-transform:uppercase;margin-bottom:10px}
+  h2{font:900 clamp(2rem,4.6vw,3rem)/1.08 var(--display);margin:0 0 .7em;color:var(--paper)}
+  h3{font:700 1.2rem/1.3 var(--display);margin:1.4em 0 .4em}
+  p{margin:0 0 1.1em}
 
-  /* timeline */
-  .timeline { border-left: 3px solid #8b1a1a; margin-left: 10px; padding-left: 25px; }
-  .event { position: relative; margin-bottom: 20px; }
-  .event::before {
-    content: "";
-    position: absolute;
-    left: -34px; top: 6px;
-    width: 13px; height: 13px;
-    background: #8b1a1a;
-    border-radius: 50%;
-  }
-  .event b { display: block; color: #8b1a1a; font-family: "Special Elite", monospace; }
+  /* paper sheet */
+  .sheet{background:var(--paper);color:var(--ink);padding:34px 38px;position:relative;
+    box-shadow:0 1px 0 rgba(255,255,255,.4) inset, 0 24px 50px -18px rgba(0,0,0,.8), 0 2px 6px rgba(0,0,0,.4);
+    background-image:linear-gradient(transparent 0 calc(100% - 1px), rgba(0,0,0,.03) 0),radial-gradient(ellipse at 80% 10%,rgba(160,120,60,.12),transparent 50%);}
+  .sheet a{color:var(--blood)}
+  .lede::first-letter{float:left;font:900 4.4rem/.8 var(--display);padding:6px 10px 0 0;color:var(--blood)}
 
-  /* people cards (click to flip) */
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-  .card { height: 200px; perspective: 800px; cursor: pointer; }
-  .card-inner {
-    position: relative; width: 100%; height: 100%;
-    transition: transform .6s;
-    transform-style: preserve-3d;
-  }
-  .card.flipped .card-inner { transform: rotateY(180deg); }
-  .front, .back {
-    position: absolute; inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    padding: 15px;
-    border-radius: 4px;
-    display: flex; flex-direction: column; justify-content: center; text-align: center;
-  }
-  .front { background: #d8bf8a; }
-  .front h3 { margin: 0; font-size: 1.3rem; }
-  .front span { font-size: .8rem; color: #6b5a3a; }
-  .back { background: #fff; transform: rotateY(180deg); font-size: .9rem; border: 2px solid #d8bf8a; }
+  /* tape & pins */
+  .tape{position:absolute;width:110px;height:30px;background:var(--tape);top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);
+    box-shadow:0 1px 3px rgba(0,0,0,.25);backdrop-filter:blur(1px);
+    -webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0);}
+  .tape.r{transform:translateX(-50%) rotate(4deg)}
+  .pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:3;
+    background:radial-gradient(circle at 35% 30%,#ff6d5e,var(--blood) 55%,#4a0806);box-shadow:0 4px 6px rgba(0,0,0,.55)}
 
-  /* quotes */
-  blockquote {
-    border-left: 4px solid #8b1a1a;
-    background: #e3d6ba;
-    margin: 15px 0;
-    padding: 12px 20px;
-    font-style: italic;
-  }
-  blockquote footer { font-style: normal; font-size: .85rem; margin-top: 5px; }
-  .fill { background: #fff2a6; }
+  /* polaroid */
+  .polaroid{position:relative;background:#f6f1e4;padding:12px 12px 14px;box-shadow:0 26px 50px -16px rgba(0,0,0,.85),0 3px 8px rgba(0,0,0,.4);
+    transition:transform .5s var(--ease-out)}
+  .polaroid img{display:block;width:100%;height:auto;filter:sepia(.3) contrast(1.05)}
+  .polaroid figcaption{color:var(--muted);font-size:.76rem;line-height:1.45;margin-top:10px}
+  .polaroid figcaption strong{display:block;font:1rem var(--type);color:var(--ink);margin-bottom:2px;font-weight:400}
+  .polaroid .cite{display:block;font-size:.7rem;margin-top:3px}
+  figure{margin:0}
+  .tilt-l{transform:rotate(-2.5deg)} .tilt-r{transform:rotate(2deg)}
+  .polaroid:hover{transform:rotate(0) scale(1.015)}
 
-  /* videos */
-  .video { position: relative; padding-bottom: 56.25%; height: 0; margin: 10px 0 20px; }
-  .video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .split{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:start}
+  @media (max-width:760px){.split{grid-template-columns:1fr}.split figure{max-width:320px}.sheet{padding:26px 22px}}
 
-  .works p { padding-left: 2em; text-indent: -2em; font-size: .92rem; }
 
-  footer.site { text-align: center; color: #9c907b; font-size: .8rem; padding: 20px; }
+  /* ============ TIMELINE (red string) ============ */
+  .board{position:relative;padding:30px 0 10px}
+  .board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+  .board path{fill:none;stroke:var(--blood-hi);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}
+  .notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:90px;row-gap:34px}
+  .note{position:relative;background:var(--paper);color:var(--ink);padding:26px 22px 18px;font-size:.94rem;line-height:1.6;
+    box-shadow:0 18px 34px -14px rgba(0,0,0,.85)}
+  .note:nth-child(odd){transform:rotate(-1.4deg)} .note:nth-child(even){transform:rotate(1.2deg);margin-top:70px}
+  .note b{display:block;font:400 .9rem var(--type);letter-spacing:.06em;color:var(--blood);margin-bottom:6px}
+  .note:nth-child(odd) .pin{left:auto;right:-9px;margin:0}
+  .note:nth-child(even) .pin{left:-9px;margin:0}
+  .note.key{background:#f3e3c4}
+  .note.key::after{content:"KEY EVIDENCE";position:absolute;right:12px;bottom:-12px;font:.66rem var(--type);letter-spacing:.18em;color:#fff;background:var(--blood);padding:3px 8px;transform:rotate(-2deg)}
+  @media (max-width:760px){.notes{grid-template-columns:1fr;row-gap:30px;padding-left:22px}.note:nth-child(even){margin-top:0}.note:nth-child(n) .pin{left:-9px;right:auto}}
 
-  @media (max-width: 700px) {
-    .row { flex-direction: column; }
-    .row figure { flex: none; max-width: 280px; }
-    .cards { grid-template-columns: 1fr 1fr; }
-    header h1 { font-size: 2.4rem; }
-    section { padding: 20px; }
+  /* ============ HOUSE PAIR ============ */
+  .pair{display:grid;grid-template-columns:minmax(0,560px);justify-content:center;gap:40px;align-items:center;margin-top:70px}
+  .then-now{font:.8rem var(--type);letter-spacing:.2em;color:var(--manila);text-align:center;margin-top:16px}
+  @media (max-width:760px){.pair{grid-template-columns:1fr}}
+
+  /* ============ FLIP CARDS ============ */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px;perspective:1400px}
+  .flip{all:unset;display:block;position:relative;height:290px;cursor:pointer;transform-style:preserve-3d;
+    transition:transform .8s cubic-bezier(.3,1.25,.5,1)}
+  .flip:focus-visible{outline:2px dashed var(--manila);outline-offset:6px}
+  .flip.reveal{transition:opacity .9s var(--ease-out),transform .8s cubic-bezier(.3,1.25,.5,1)}
+  .flip.flipped,.flip.reveal.in.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:22px 20px;display:flex;flex-direction:column;
+    box-shadow:0 22px 40px -16px rgba(0,0,0,.85)}
+  .front{background:var(--manila);color:var(--ink);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.18),transparent 30%),repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 4px)}
+  .front .role{font:.7rem var(--type);letter-spacing:.22em;align-self:flex-start;padding:3px 8px;border:2px solid currentColor;transform:rotate(-3deg)}
+  .role.v{color:#3d3428}.role.s{color:var(--blood)}.role.w{color:#2f4a5a}
+  .front .sil{flex:1;display:grid;place-items:center}
+  .front .sil svg{width:92px;height:92px;opacity:.82}
+  .front .name{font:700 1.25rem/1.2 var(--display)}
+  .front .tap{font:.68rem var(--type);letter-spacing:.14em;color:#6b5a3a;margin-top:6px}
+  .back{background:var(--paper);color:var(--ink);transform:rotateY(180deg);justify-content:center}
+  .back h3{margin:0 0 .5em}
+  .back p{font-size:.93rem;margin:0}
+  .back .q{font:.72rem var(--type);color:var(--blood);margin-top:14px;letter-spacing:.1em}
+
+  /* ============ QUOTES (exhibits) ============ */
+  .exhibits{display:grid;gap:30px}
+  .exhibit{position:relative;background:var(--paper);color:var(--ink);padding:30px 32px 22px 92px;box-shadow:0 20px 40px -16px rgba(0,0,0,.85)}
+  .exhibit:nth-child(2){transform:rotate(.8deg);margin-left:4%}
+  .exhibit:nth-child(3){transform:rotate(-.6deg);margin-left:1%}
+  .exhibit .tag{position:absolute;left:22px;top:26px;width:52px;height:52px;border-radius:50%;background:var(--blood);color:#fff;
+    display:grid;place-items:center;font:1.4rem var(--display);font-weight:900;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+  .exhibit blockquote{margin:0;font-style:italic;font-size:1.08rem}
+  .exhibit footer{font-size:.82rem;color:var(--muted);margin-top:10px}
+  .fill{background:#fff2a6;font-style:normal;padding:0 4px;border-radius:2px;box-shadow:0 0 0 1px rgba(160,130,0,.25)}
+
+  /* ============ DISCUSSION ============ */
+  ol.questions{list-style:none;counter-reset:q;margin:0;padding:0}
+  ol.questions li{counter-increment:q;position:relative;padding:18px 0 18px 70px;border-bottom:1px dashed #bda98a}
+  ol.questions li:last-child{border-bottom:0}
+  ol.questions li::before{content:"Q" counter(q);position:absolute;left:0;top:16px;font:1.5rem var(--type);color:var(--blood)}
+
+
+  /* ============ MEDIA ============ */
+  .media{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  @media (max-width:820px){.media{grid-template-columns:1fr}}
+  .reel{background:#1f1a15;border:1px solid #3a3027;padding:16px 16px 20px;box-shadow:0 24px 48px -18px rgba(0,0,0,.9)}
+  .reel .head{display:flex;justify-content:space-between;align-items:center;font:.74rem var(--type);letter-spacing:.18em;color:var(--manila);margin-bottom:12px}
+  .reel .rec{display:flex;align-items:center;gap:6px;color:var(--blood-hi)}
+  .reel .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blood-hi);animation:blink 1.4s steps(1) infinite}
+  .embed{position:relative;aspect-ratio:16/9;background:#000;border:1px solid #000;outline:1px solid #3a3027}
+  .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .reel h3{color:var(--paper);margin:16px 0 6px;font-size:1.1rem}
+  .reel p{color:#c7baa2;font-size:.92rem;margin:0}
+
+  /* ============ WORKS CITED ============ */
+  .works p{padding-left:2em;text-indent:-2em;margin-bottom:.9em;font-size:.92rem}
+  .works h2{color:var(--ink);font-size:2rem;text-align:center}
+
+  footer.site{margin-top:90px;padding:30px 0 50px;text-align:center;font:.8rem var(--type);color:#8b7f6b;letter-spacing:.08em;border-top:1px solid rgba(216,191,138,.15)}
+
+  /* ============ REVEALS ============ */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+  .reveal.in{opacity:1;transform:none}
+  .note.reveal{transform:translateY(40px) rotate(0)}
+  .note.reveal.in:nth-child(odd){transform:rotate(-1.4deg)} .note.reveal.in:nth-child(even){transform:rotate(1.2deg)}
+  .tilt-l.reveal.in{transform:rotate(-2.5deg)} .tilt-r.reveal.in{transform:rotate(2deg)}
+  .tilt-l.reveal.in:hover,.tilt-r.reveal.in:hover{transform:rotate(0) scale(1.015)}
+  .exhibit.reveal.in:nth-child(2){transform:rotate(.8deg)} .exhibit.reveal.in:nth-child(3){transform:rotate(-.6deg)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+    body::after{animation:none}
+    .reveal{opacity:1;transform:none}
+    h1 .ch{opacity:1}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>The Borden Murders</h1>
-  <p>Lizzie Borden and the Trial of the Century by Sarah Miller</p>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="lamp" aria-hidden="true"></div>
+  <div>
+    <div class="case-no">CASE No. 1892-0804 <span>FALL RIVER, MASS.</span></div>
+    <h1 id="title">The Borden Murders</h1>
+    <p class="sub">Lizzie Borden and the Trial of the Century — by Sarah Miller</p>
+    <div class="facts"><span>August 4, 1892</span><span>92 Second Street</span><span>Two victims · One suspect</span></div>
+  </div>
+  <div class="hero-photo">
+    <figure class="polaroid">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="images/borden-house-1892.jpg" alt="Black-and-white photograph of the narrow two-story Borden house on Second Street, 1892" width="960" height="704">
+      <div class="scrawl">92 Second St. — the scene</div>
+    </figure>
+    <div class="stamp" aria-hidden="true">UNSOLVED</div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">OPEN THE FILE</div>
 </header>
 
-<nav>
-  <a href="#book">The Book</a>
-  <a href="#case">The Case</a>
-  <a href="#people">The People</a>
-  <a href="#quotes">Quotes</a>
-  <a href="#discuss">Discussion</a>
-  <a href="#media">Song &amp; Video</a>
-  <a href="#cited">Works Cited</a>
+<nav aria-label="Sections">
+  <ul>
+    <li><a href="#book">The Book</a></li>
+    <li><a href="#case">The Case</a></li>
+    <li><a href="#people">The People</a></li>
+    <li><a href="#quotes">Quotes</a></li>
+    <li><a href="#discuss">Discuss</a></li>
+    <li><a href="#media">Song &amp; Video</a></li>
+    <li><a href="#cited">Works Cited</a></li>
+  </ul>
 </nav>
 
-<div class="container">
+<main class="wrap">
 
+  <!-- ================= I. BOOK ================= -->
   <section id="book">
-    <h2>About the Book</h2>
-    <div class="row">
-      <figure>
-        <img src="images/lizzie-borden-1890.jpg" alt="Black-and-white portrait of Lizzie Borden, around 1890">
-        <figcaption>Lizzie Borden, c. 1890. Unknown photographer. “Lizzie Borden 1890.” <i>Wikimedia Commons</i>, 1890. Public domain.</figcaption>
+    <div class="label reveal">File I</div>
+    <h2 class="reveal">About the Book</h2>
+    <div class="split">
+      <figure class="polaroid tilt-l reveal">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="images/lizzie-borden-1890.jpg" alt="Black-and-white portrait of Lizzie Borden, around 1890" width="640" height="748">
+        <figcaption><strong>Lizzie Borden, c. 1890</strong>
+          <span class="cite">Unknown photographer. “Lizzie Borden 1890.” <i>Wikimedia Commons</i>, 1890. Public domain.</span>
+        </figcaption>
       </figure>
-      <div>
-        <p>On a hot August morning in 1892, Andrew and Abby Borden were killed with a hatchet inside their home in Fall River, Massachusetts. Within a week, police arrested the person almost no one wanted to suspect: Andrew’s 32-year-old daughter, Lizzie, a Sunday-school teacher from a respectable family.</p>
+      <div class="sheet reveal">
+        <span class="pin" aria-hidden="true"></span>
+        <p class="lede">On a hot August morning in 1892, Andrew and Abby Borden were killed with a hatchet inside their home in Fall River, Massachusetts. Within a week, police arrested the person almost no one wanted to suspect: Andrew’s 32-year-old daughter, Lizzie, a Sunday-school teacher from a respectable family.</p>
         <p>Sarah Miller’s <i>The Borden Murders</i> (2016) is a nonfiction account of the crime, the investigation and the trial that gripped the country. Miller relies on newspapers, inquest testimony and trial records, and lets readers weigh the evidence for themselves instead of handing them a verdict.</p>
-        <p>The book asks a question that still has no official answer: if Lizzie didn’t do it, who did?</p>
+        <p style="margin:0">The book asks a question that still has no official answer: if Lizzie didn’t do it, who did?</p>
       </div>
     </div>
   </section>
 
+  <!-- ================= II. CASE ================= -->
   <section id="case">
-    <h2>The Case</h2>
-    <figure>
-      <img src="images/borden-house-1892.jpg" alt="Black-and-white photograph of the narrow two-story Borden house on Second Street, 1892">
-      <figcaption>The Borden house at 92 Second Street, Fall River, 1892. Unknown photographer. “Borden House 92 Second St Fall River Massachusetts 1892.” <i>Wikimedia Commons</i>, 1892. Public domain.</figcaption>
-    </figure>
-
-    <h3>Timeline</h3>
-    <div class="timeline">
-      <div class="event"><b>August 3, 1892</b>The household has been ill with vomiting. A druggist later testifies that Lizzie tried to buy prussic acid, a deadly poison, that day.</div>
-      <div class="event"><b>August 4, around 9:30 a.m.</b>Abby Borden is killed in the upstairs guest room.</div>
-      <div class="event"><b>August 4, around 11:00 a.m.</b>Andrew Borden comes home and lies down on the sitting-room sofa. Within the hour he is dead. Lizzie calls to the maid, Bridget Sullivan: Father has been killed.</div>
-      <div class="event"><b>August 7</b>Lizzie burns a dress in the kitchen stove, saying it was stained with paint.</div>
-      <div class="event"><b>August 11</b>After a closed inquest, Lizzie is arrested for the murders.</div>
-      <div class="event"><b>June 5, 1893</b>The trial opens in New Bedford and becomes a national sensation.</div>
-      <div class="event"><b>June 20, 1893</b>After about an hour and a half of deliberation, the jury finds Lizzie not guilty.</div>
-      <div class="event"><b>June 1, 1927</b>Lizzie dies in Fall River, still shunned by much of the town. No one else was ever charged.</div>
+    <div class="label reveal">File II</div>
+    <h2 class="reveal">The Case</h2>
+    <div class="board" id="board">
+      <svg aria-hidden="true"><path id="string"/></svg>
+      <ol class="notes">
+        <li class="note reveal"><span class="pin"></span><b>August 3, 1892</b>The household has been ill with vomiting. A druggist later testifies that Lizzie tried to buy prussic acid, a deadly poison, that day.</li>
+        <li class="note reveal key"><span class="pin"></span><b>August 4 · around 9:30 a.m.</b>Abby Borden is killed in the upstairs guest room.</li>
+        <li class="note reveal key"><span class="pin"></span><b>August 4 · around 11:00 a.m.</b>Andrew Borden comes home and lies down on the sitting-room sofa. Within the hour he is dead. Lizzie calls to the maid, Bridget Sullivan: Father has been killed.</li>
+        <li class="note reveal key"><span class="pin"></span><b>August 7</b>Lizzie burns a dress in the kitchen stove, saying it was stained with paint.</li>
+        <li class="note reveal"><span class="pin"></span><b>August 11</b>After a closed inquest, Lizzie is arrested for the murders.</li>
+        <li class="note reveal"><span class="pin"></span><b>June 5, 1893</b>The trial opens in New Bedford and becomes a national sensation.</li>
+        <li class="note reveal"><span class="pin"></span><b>June 20, 1893</b>After about an hour and a half of deliberation, the jury finds Lizzie not guilty.</li>
+        <li class="note reveal"><span class="pin"></span><b>June 1, 1927</b>Lizzie dies in Fall River, still shunned by much of the town. No one else was ever charged.</li>
+      </ol>
     </div>
   </section>
 
+  <!-- ================= III. PEOPLE ================= -->
   <section id="people">
-    <h2>The People</h2>
-    <p><i>Click a card to flip it.</i></p>
+    <div class="label reveal">File III</div>
+    <h2 class="reveal">The People</h2>
+    <p class="reveal" style="color:#bfb29a;font:.9rem var(--type);letter-spacing:.06em">Tap a file to open it.</p>
     <div class="cards">
-      <div class="card"><div class="card-inner">
-        <div class="front"><h3>Lizzie Borden</h3><span>Suspect</span></div>
-        <div class="back">The younger daughter. Her calm manner and changing stories made her the prime suspect.</div>
-      </div></div>
-      <div class="card"><div class="card-inner">
-        <div class="front"><h3>Andrew Borden</h3><span>Victim</span></div>
-        <div class="back">A wealthy and famously frugal businessman who chose to live on unfashionable Second Street.</div>
-      </div></div>
-      <div class="card"><div class="card-inner">
-        <div class="front"><h3>Abby Borden</h3><span>Victim</span></div>
-        <div class="back">Lizzie’s stepmother. A quarrel over family property had left bad feelings in the house.</div>
-      </div></div>
-      <div class="card"><div class="card-inner">
-        <div class="front"><h3>Emma Borden</h3><span>Sister</span></div>
-        <div class="back">Lizzie’s older sister, out of town on the day of the murders and loyal to Lizzie through the trial.</div>
-      </div></div>
-      <div class="card"><div class="card-inner">
-        <div class="front"><h3>Bridget Sullivan</h3><span>Maid / Witness</span></div>
-        <div class="back">The family’s maid, who was in the house that morning and became a key witness.</div>
-      </div></div>
-      <div class="card"><div class="card-inner">
-        <div class="front"><h3>John Morse</h3><span>Uncle</span></div>
-        <div class="back">The girls’ uncle, who stayed the night before and had an alibi that seemed almost too detailed.</div>
-      </div></div>
+      <button class="flip reveal" aria-pressed="false">
+        <div class="face front"><span class="role s">SUSPECT</span><div class="sil"></div><div class="name">Lizzie Borden</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Lizzie Borden</h3><p>The younger daughter. Her calm manner and changing stories made her the prime suspect.</p><div class="q">STATUS: ACQUITTED</div></div>
+      </button>
+      <button class="flip reveal" aria-pressed="false">
+        <div class="face front"><span class="role v">VICTIM</span><div class="sil"></div><div class="name">Andrew Borden</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Andrew Borden</h3><p>A wealthy and famously frugal businessman who chose to live on unfashionable Second Street.</p><div class="q">FOUND: SITTING ROOM</div></div>
+      </button>
+      <button class="flip reveal" aria-pressed="false">
+        <div class="face front"><span class="role v">VICTIM</span><div class="sil"></div><div class="name">Abby Borden</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Abby Borden</h3><p>Lizzie’s stepmother. A quarrel over family property had left bad feelings in the house.</p><div class="q">FOUND: GUEST ROOM</div></div>
+      </button>
+      <button class="flip reveal" aria-pressed="false">
+        <div class="face front"><span class="role w">WITNESS</span><div class="sil"></div><div class="name">Emma Borden</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Emma Borden</h3><p>Lizzie’s older sister, out of town on the day of the murders and loyal to Lizzie through the trial.</p><div class="q">ALIBI: OUT OF TOWN</div></div>
+      </button>
+      <button class="flip reveal" aria-pressed="false">
+        <div class="face front"><span class="role w">WITNESS</span><div class="sil"></div><div class="name">Bridget Sullivan</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Bridget Sullivan</h3><p>The family’s maid, who was in the house that morning and became a key witness.</p><div class="q">LOCATION: IN THE HOUSE</div></div>
+      </button>
+      <button class="flip reveal" aria-pressed="false">
+        <div class="face front"><span class="role w">PERSON OF INTEREST</span><div class="sil"></div><div class="name">John Morse</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>John Morse</h3><p>The girls’ uncle, who stayed the night before and had an alibi that seemed almost too detailed.</p><div class="q">ALIBI: SUSPICIOUSLY GOOD</div></div>
+      </button>
     </div>
 
-    <figure style="max-width:560px;margin:25px auto 0">
-      <img src="images/borden-house-2008.jpg" alt="Color photograph of the Borden house as it stands today, a pale two-story house with dark shutters">
-      <figcaption>The same house in 2008, now a museum and bed-and-breakfast. DkEgy. “Borden House Fall River in 2008.” <i>Wikimedia Commons</i>, 7 July 2008. Public domain.</figcaption>
-    </figure>
+    <div class="pair">
+      <figure class="polaroid tilt-r reveal">
+        <span class="tape r" aria-hidden="true"></span>
+        <img src="images/borden-house-2008.jpg" alt="Color photograph of the Borden house as it stands today, a pale two-story house with dark shutters" width="960" height="720">
+        <figcaption><strong>The same house, 2008</strong>Now a museum and bed-and-breakfast on Second Street.
+          <span class="cite">DkEgy. “Borden House Fall River in 2008.” <i>Wikimedia Commons</i>, 7 July 2008. Public domain.</span>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
+  <!-- ================= IV. QUOTES ================= -->
   <section id="quotes">
-    <h2>Quotes from the Book</h2>
-    <blockquote>
-      <span class="fill">[Paste quote #1 from the book here]</span>
-      <footer>— Miller, p. <span class="fill">__</span>. Why it matters: <span class="fill">[one sentence]</span></footer>
-    </blockquote>
-    <blockquote>
-      <span class="fill">[Paste quote #2 from the book here]</span>
-      <footer>— Miller, p. <span class="fill">__</span>. Why it matters: <span class="fill">[one sentence]</span></footer>
-    </blockquote>
-    <blockquote>
-      <span class="fill">[Paste quote #3 from the book here]</span>
-      <footer>— Miller, p. <span class="fill">__</span>. Why it matters: <span class="fill">[one sentence]</span></footer>
-    </blockquote>
+    <div class="label reveal">File IV</div>
+    <h2 class="reveal">Quotes from the Book</h2>
+    <div class="exhibits">
+      <div class="exhibit reveal"><span class="tag">A</span>
+        <blockquote><span class="fill">[Paste quote #1 from the book here]</span></blockquote>
+        <footer>— Miller, p. <span class="fill">__</span> · Why it matters: <span class="fill">[one sentence]</span></footer>
+      </div>
+      <div class="exhibit reveal"><span class="tag">B</span>
+        <blockquote><span class="fill">[Paste quote #2 from the book here]</span></blockquote>
+        <footer>— Miller, p. <span class="fill">__</span> · Why it matters: <span class="fill">[one sentence]</span></footer>
+      </div>
+      <div class="exhibit reveal"><span class="tag">C</span>
+        <blockquote><span class="fill">[Paste quote #3 from the book here]</span></blockquote>
+        <footer>— Miller, p. <span class="fill">__</span> · Why it matters: <span class="fill">[one sentence]</span></footer>
+      </div>
+    </div>
   </section>
 
+  <!-- ================= V. DISCUSS ================= -->
   <section id="discuss">
-    <h2>Discussion Questions</h2>
-    <ol>
-      <li>Miller never says outright whether Lizzie was guilty. Why might she have made that choice? By the end, what did you believe?</li>
-      <li>The jury was all men, and many people in 1893 believed that a “respectable” woman could not commit such a crime. How did ideas about gender and class shape the verdict?</li>
-      <li>Which piece of evidence did you find most convincing: the burned dress, the poison, the hatchet head or Lizzie’s changing stories? Which was weakest?</li>
-      <li>Newspapers across the country covered the case daily. How does the press coverage compare to the way true crime is covered today?</li>
-      <li>Lizzie was found not guilty but lived the rest of her life shunned by her town. Is a reputation a kind of verdict of its own?</li>
-      <li>If you were writing a book about this case, what would you do differently from Miller?</li>
-    </ol>
+    <div class="label reveal">File V</div>
+    <h2 class="reveal">Discussion Questions</h2>
+    <div class="sheet reveal">
+      <span class="tape" aria-hidden="true"></span>
+      <ol class="questions">
+        <li>Miller never says outright whether Lizzie was guilty. Why might she have made that choice? By the end, what did you believe?</li>
+        <li>The jury was all men, and many people in 1893 believed that a “respectable” woman could not commit such a crime. How did ideas about gender and class shape the verdict?</li>
+        <li>Which piece of evidence did you find most convincing: the burned dress, the poison, the hatchet head or Lizzie’s changing stories? Which was weakest?</li>
+        <li>Newspapers across the country covered the case daily. How does the press coverage compare to the way true crime is covered today?</li>
+        <li>Lizzie was found not guilty but lived the rest of her life shunned by her town. Is a reputation a kind of verdict of its own?</li>
+        <li>If you were writing a book about this case, what would you do differently from Miller?</li>
+      </ol>
+    </div>
+
   </section>
 
+  <!-- ================= VI. MEDIA ================= -->
   <section id="media">
-    <h2>Song &amp; Video</h2>
-    <h3>Song: “Bad Reputation” by Joan Jett</h3>
-    <p>Lizzie walked out of the courtroom free, but Fall River never let her forget the accusation. Joan Jett’s defiant song is about not caring what everyone says about you, which fits the woman who stayed in her hometown for 34 more years while the whole town whispered.</p>
-    <div class="video">
-      <iframe src="https://www.youtube-nocookie.com/embed/nO6YL09T8Fw" title="Joan Jett – Bad Reputation" loading="lazy"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    </div>
-
-    <h3>Video: “Lizzie Borden: A Real-Life Axe Murderer” by Biographics</h3>
-    <p>This 18-minute documentary retells the case, from the Borden family’s tensions to the trial, and is a good refresher before the meeting.</p>
-    <div class="video">
-      <iframe src="https://www.youtube-nocookie.com/embed/xU5Hk-mFi9Y" title="Lizzie Borden: A Real-Life Axe Murderer – Biographics" loading="lazy"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <div class="label reveal">File VI</div>
+    <h2 class="reveal">Song &amp; Video</h2>
+    <div class="media">
+      <div class="reel reveal">
+        <div class="head"><span>EXHIBIT · AUDIO</span><span class="rec">PLAY</span></div>
+        <div class="embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/nO6YL09T8Fw" title="Joan Jett – Bad Reputation" loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h3>Soundtrack: “Bad Reputation” by Joan Jett</h3>
+        <p>Lizzie walked out of the courtroom free, but Fall River never let her forget the accusation. Joan Jett’s defiant song is about not caring what everyone says about you, which fits the woman who stayed in her hometown for 34 more years while the whole town whispered.</p>
+      </div>
+      <div class="reel reveal">
+        <div class="head"><span>EXHIBIT · FILM</span><span class="rec">PLAY</span></div>
+        <div class="embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/xU5Hk-mFi9Y" title="Lizzie Borden: A Real-Life Axe Murderer – Biographics" loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h3>Video: “Lizzie Borden: A Real-Life Axe Murderer” — Biographics</h3>
+        <p>This 18-minute documentary retells the case, from the Borden family’s tensions to the trial, and is a good refresher before the meeting.</p>
+      </div>
     </div>
   </section>
 
-  <section id="cited" class="works">
-    <h2>Works Cited</h2>
-    <p>DkEgy. “Borden House Fall River in 2008.” <i>Wikimedia Commons</i>, 7 July 2008, commons.wikimedia.org/wiki/File:Borden_House_Fall_River_in_2008.jpg. Accessed 7 Dec. 2026.</p>
-    <p>Jett, Joan. “Bad Reputation - Joan Jett (Official Music Video) [Remastered HD].” <i>YouTube</i>, uploaded by Joan Jett and the Blackhearts, 26 Feb. 2010, www.youtube.com/watch?v=nO6YL09T8Fw.</p>
-    <p>“Lizzie Borden: A Real-Life Axe Murderer.” <i>YouTube</i>, uploaded by Biographics, 5 Oct. 2018, www.youtube.com/watch?v=xU5Hk-mFi9Y.</p>
-    <p>Miller, Sarah. <i>The Borden Murders: Lizzie Borden and the Trial of the Century</i>. Schwartz &amp; Wade Books, 2016.</p>
-    <p>Unknown photographer. “Borden House 92 Second St Fall River Massachusetts 1892.” <i>Wikimedia Commons</i>, 1892, commons.wikimedia.org/wiki/File:Borden_House_92_Second_St_Fall_River_Massachusetts_1892.jpg. Accessed 7 Dec. 2026.</p>
-    <p>Unknown photographer. “Lizzie Borden 1890.” <i>Wikimedia Commons</i>, 1890, commons.wikimedia.org/wiki/File:Lizzie_Borden_1890.jpg. Accessed 7 Dec. 2026.</p>
+  <!-- ================= VII. WORKS CITED ================= -->
+  <section id="cited">
+    <div class="sheet works reveal">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="label" style="text-align:center">File VII</div>
+      <h2>Works Cited</h2>
+      <p>DkEgy. “Borden House Fall River in 2008.” <i>Wikimedia Commons</i>, 7 July 2008, commons.wikimedia.org/wiki/File:Borden_House_Fall_River_in_2008.jpg. Accessed 7 Dec. 2026.</p>
+      <p>Jett, Joan. “Bad Reputation - Joan Jett (Official Music Video) [Remastered HD].” <i>YouTube</i>, uploaded by Joan Jett and the Blackhearts, 26 Feb. 2010, www.youtube.com/watch?v=nO6YL09T8Fw.</p>
+      <p>“Lizzie Borden: A Real-Life Axe Murderer.” <i>YouTube</i>, uploaded by Biographics, 5 Oct. 2018, www.youtube.com/watch?v=xU5Hk-mFi9Y.</p>
+      <p>Miller, Sarah. <i>The Borden Murders: Lizzie Borden and the Trial of the Century</i>. Schwartz &amp; Wade Books, 2016.</p>
+      <p>Unknown photographer. “Borden House 92 Second St Fall River Massachusetts 1892.” <i>Wikimedia Commons</i>, 1892, commons.wikimedia.org/wiki/File:Borden_House_92_Second_St_Fall_River_Massachusetts_1892.jpg. Accessed 7 Dec. 2026.</p>
+      <p style="margin:0">Unknown photographer. “Lizzie Borden 1890.” <i>Wikimedia Commons</i>, 1890, commons.wikimedia.org/wiki/File:Lizzie_Borden_1890.jpg. Accessed 7 Dec. 2026.</p>
+    </div>
   </section>
 
-</div>
+</main>
 
-<footer class="site">Book club project on <i>The Borden Murders</i> by Sarah Miller</footer>
+<footer class="site">
+  <div class="wrap">CASE CLOSED? · Book club page for <i>The Borden Murders</i> by Sarah Miller · Photos public domain via Wikimedia Commons</div>
+</footer>
 
 <script>
-  // flip the people cards when clicked
-  var cards = document.querySelectorAll('.card');
-  for (var i = 0; i < cards.length; i++) {
-    cards[i].addEventListener('click', function () {
-      this.classList.toggle('flipped');
-    });
-  }
-</script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Typewriter title */
+  const h1 = document.getElementById('title');
+  const text = h1.textContent;
+  h1.setAttribute('aria-label', text);
+  h1.innerHTML = text.split(' ').map(w => '<span style="white-space:nowrap">' + [...w].map(c => `<span class="ch" aria-hidden="true">${c}</span>`).join('') + '</span>').join(' ') + '<span class="caret" aria-hidden="true"></span>';
+  const chars = h1.querySelectorAll('.ch');
+  if (reduce) chars.forEach(c => c.classList.add('on'));
+  else chars.forEach((c, i) => setTimeout(() => c.classList.add('on'), 700 + i * 70 + Math.random() * 40));
+
+  /* Silhouettes for the files */
+  const sil = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="18" fill="#2a2219"/><path d="M14 98c2-24 17-38 36-38s34 14 36 38z" fill="#2a2219"/><text x="50" y="42" text-anchor="middle" font-family="Special Elite,monospace" font-size="20" fill="#d8bf8a">?</text></svg>';
+  document.querySelectorAll('.sil').forEach(s => s.innerHTML = sil);
+
+  /* Reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { const t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(() => t.style.transitionDelay = '', 1400); }
+  }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    const sibs = el.parentElement.querySelectorAll(':scope > .reveal');
+    el.style.transitionDelay = (reduce ? 0 : ([...sibs].indexOf(el) % 4) * 90) + 'ms';
+    io.observe(el);
+  });
+
+  /* Flip cards */
+  document.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => {
+    const f = b.classList.toggle('flipped'); b.setAttribute('aria-pressed', f);
+  }));
+
+  /* Red string through the pins */
+  const board = document.getElementById('board'), path = document.getElementById('string');
+  let len = 0;
+  function buildString() {
+    const br = board.getBoundingClientRect();
+    const pts = [...board.querySelectorAll('.note .pin')].map(p => {
+      const r = p.getBoundingClientRect();
+      return [r.left + r.width / 2 - br.left, r.top + r.height / 2 - br.top];
+    });
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      const sag = Math.min(70, Math.abs(x1 - x0) * .4); // string droops between pins
+      d += ` Q${(x0 + x1) / 2},${(y0 + y1) / 2 + sag} ${x1},${y1}`;
+    }
+    path.setAttribute('d', d);
+    len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    drawString();
+  }
+  function drawString() {
+    if (!len) return;
+    if (reduce) { path.style.strokeDashoffset = 0; return; }
+    const r = board.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * .75 - r.top) / r.height));
+    path.style.strokeDashoffset = len * (1 - p);
+  }
+
+  /* Active tab */
+  const links = [...document.querySelectorAll('nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement;
+      drawString();
+      let cur = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+      links.forEach((a, i) => a.classList.toggle('active', i === cur && scrollY > innerHeight * .6));
+      ticking = false;
+    });
+  }, { passive: true });
+  // pins move while reveal transitions run, so rebuild after layout settles
+  addEventListener('load', () => { buildString(); setTimeout(buildString, 1200); });
+  addEventListener('resize', buildString);
+  document.fonts && document.fonts.ready.then(buildString);
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setTimeout(buildString, 950)), { threshold: .05 }).observe(board);
+})();
+</script>
 </body>
 </html>
