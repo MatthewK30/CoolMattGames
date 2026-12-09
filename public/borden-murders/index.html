@@ -153,7 +153,7 @@
   .front{background:var(--manila);color:var(--ink);
     background-image:linear-gradient(180deg,rgba(255,255,255,.18),transparent 30%),repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 4px)}
   .front .role{font:.7rem var(--type);letter-spacing:.22em;align-self:flex-start;padding:3px 8px;border:2px solid currentColor;transform:rotate(-3deg)}
-  .role.v{color:#3d3428}.role.s{color:var(--blood)}.role.w{color:#2f4a5a}
+  .role.v{color:#3d3428}.role.s{color:var(--blood)}.role.w{color:#2f4a5a}.role.d{color:#2f5a3a}
   .front .sil{flex:1;display:grid;place-items:center}
   .front .sil svg{width:92px;height:92px;opacity:.82}
   .front .name{font:700 1.25rem/1.2 var(--display)}
@@ -173,6 +173,14 @@
   .exhibit blockquote{margin:0;font-style:italic;font-size:1.08rem}
   .exhibit footer{font-size:.82rem;color:var(--muted);margin-top:10px}
   .fill{background:#fff2a6;font-style:normal;padding:0 4px;border-radius:2px;box-shadow:0 0 0 1px rgba(160,130,0,.25)}
+
+  .exhibit .focus{font:.74rem var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--blood);margin-bottom:8px}
+  .exhibit .analysis{margin-top:16px;padding-top:14px;border-top:1px dashed #bda98a;font-size:.95rem}
+  .exhibit .analysis p{margin:0}
+  h3.resp{color:var(--blood);margin-top:0}
+  h3.resp ~ h3.resp{margin-top:1.4em}
+  .bigq{margin-top:26px;padding:18px 22px;background:#e6d8b8;border-left:4px solid var(--blood)}
+  .bigq p{margin:0;font-style:italic;font-size:1.05rem}
 
   /* ============ DISCUSSION ============ */
   ol.questions{list-style:none;counter-reset:q;margin:0;padding:0}
@@ -242,9 +250,9 @@
   <ul>
     <li><a href="#book">The Book</a></li>
     <li><a href="#case">The Case</a></li>
-    <li><a href="#people">The People</a></li>
-    <li><a href="#quotes">Quotes</a></li>
-    <li><a href="#discuss">Discuss</a></li>
+    <li><a href="#people">Characters</a></li>
+    <li><a href="#quotes">Quotes &amp; Analysis</a></li>
+    <li><a href="#discuss">Response</a></li>
     <li><a href="#media">Song &amp; Video</a></li>
     <li><a href="#cited">Works Cited</a></li>
   </ul>
@@ -267,7 +275,7 @@
       <div class="sheet reveal">
         <span class="pin" aria-hidden="true"></span>
         <p class="lede">On a hot August morning in 1892, Andrew and Abby Borden were killed with a hatchet inside their home in Fall River, Massachusetts. Within a week, police arrested the person almost no one wanted to suspect: Andrew’s 32-year-old daughter, Lizzie, a Sunday-school teacher from a respectable family.</p>
-        <p>Sarah Miller’s <i>The Borden Murders</i> (2016) is a nonfiction account of the crime, the investigation and the trial that gripped the country. Miller relies on newspapers, inquest testimony and trial records, and lets readers weigh the evidence for themselves instead of handing them a verdict.</p>
+        <p>Sarah Miller’s <i>The Borden Murders</i> (2016) is a nonfiction account of the crime, the investigation and the trial that gripped the country. Her style blends historical research with the pacing of a thriller, placing the reader inside the crowded courtroom as public spectacle and legal procedure collide.</p>
         <p style="margin:0">The book asks a question that still has no official answer: if Lizzie didn’t do it, who did?</p>
       </div>
     </div>
@@ -280,14 +288,13 @@
     <div class="board" id="board">
       <svg aria-hidden="true"><path id="string"/></svg>
       <ol class="notes">
-        <li class="note reveal"><span class="pin"></span><b>August 3, 1892</b>The household has been ill with vomiting. A druggist later testifies that Lizzie tried to buy prussic acid, a deadly poison, that day.</li>
-        <li class="note reveal key"><span class="pin"></span><b>August 4 · around 9:30 a.m.</b>Abby Borden is killed in the upstairs guest room.</li>
-        <li class="note reveal key"><span class="pin"></span><b>August 4 · around 11:00 a.m.</b>Andrew Borden comes home and lies down on the sitting-room sofa. Within the hour he is dead. Lizzie calls to the maid, Bridget Sullivan: Father has been killed.</li>
+        <li class="note reveal"><span class="pin"></span><b>August 4, 1892 · morning</b>Abby Borden is killed in the upstairs guest room of the family home at 92 Second Street, Fall River.</li>
+        <li class="note reveal key"><span class="pin"></span><b>August 4 · around 11:00 a.m.</b>Andrew Borden is killed on the sitting-room sofa. Lizzie discovers his body and calls to the maid, Bridget Sullivan.</li>
         <li class="note reveal key"><span class="pin"></span><b>August 7</b>Lizzie burns a dress in the kitchen stove, saying it was stained with paint.</li>
-        <li class="note reveal"><span class="pin"></span><b>August 11</b>After a closed inquest, Lizzie is arrested for the murders.</li>
-        <li class="note reveal"><span class="pin"></span><b>June 5, 1893</b>The trial opens in New Bedford and becomes a national sensation.</li>
-        <li class="note reveal"><span class="pin"></span><b>June 20, 1893</b>After about an hour and a half of deliberation, the jury finds Lizzie not guilty.</li>
-        <li class="note reveal"><span class="pin"></span><b>June 1, 1927</b>Lizzie dies in Fall River, still shunned by much of the town. No one else was ever charged.</li>
+        <li class="note reveal key"><span class="pin"></span><b>August 9–11</b>Lizzie testifies at a closed-door inquest without her lawyer present. She is arrested on August 11.</li>
+        <li class="note reveal"><span class="pin"></span><b>August 12</b>Lizzie is arraigned in Second District Court and pleads “Not guilty” (Miller 101–105).</li>
+        <li class="note reveal"><span class="pin"></span><b>June 5–20, 1893</b>Lizzie’s murder trial is held in New Bedford, Massachusetts. The jury finds her not guilty.</li>
+        <li class="note reveal"><span class="pin"></span><b>After the trial</b>No one else is ever charged with the murders. Lizzie stays in Fall River until her death in 1927.</li>
       </ol>
     </div>
   </section>
@@ -295,32 +302,32 @@
   <!-- ================= III. PEOPLE ================= -->
   <section id="people">
     <div class="label reveal">File III</div>
-    <h2 class="reveal">The People</h2>
+    <h2 class="reveal">Cast of Characters</h2>
     <p class="reveal" style="color:#bfb29a;font:.9rem var(--type);letter-spacing:.06em">Tap a file to open it.</p>
     <div class="cards">
       <button class="flip reveal" aria-pressed="false">
-        <div class="face front"><span class="role s">SUSPECT</span><div class="sil"></div><div class="name">Lizzie Borden</div><div class="tap">OPEN FILE ↻</div></div>
-        <div class="face back"><h3>Lizzie Borden</h3><p>The younger daughter. Her calm manner and changing stories made her the prime suspect.</p><div class="q">STATUS: ACQUITTED</div></div>
+        <div class="face front"><span class="role s">SUSPECT</span><div class="sil"></div><div class="name">Lizzie Andrew Borden</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Lizzie Borden</h3><p>Andrew’s 32-year-old daughter. She discovered her father’s body and became the prime suspect, but kept insisting she was innocent and was acquitted.</p></div>
       </button>
       <button class="flip reveal" aria-pressed="false">
-        <div class="face front"><span class="role v">VICTIM</span><div class="sil"></div><div class="name">Andrew Borden</div><div class="tap">OPEN FILE ↻</div></div>
-        <div class="face back"><h3>Andrew Borden</h3><p>A wealthy and famously frugal businessman who chose to live on unfashionable Second Street.</p><div class="q">FOUND: SITTING ROOM</div></div>
+        <div class="face front"><span class="role v">VICTIMS</span><div class="sil"></div><div class="name">Andrew &amp; Abby Borden</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Andrew &amp; Abby Borden</h3><p>Lizzie’s wealthy, famously frugal father and her stepmother. Lizzie called Abby “Mrs. Borden” and believed she had married Andrew for his money.</p></div>
       </button>
       <button class="flip reveal" aria-pressed="false">
-        <div class="face front"><span class="role v">VICTIM</span><div class="sil"></div><div class="name">Abby Borden</div><div class="tap">OPEN FILE ↻</div></div>
-        <div class="face back"><h3>Abby Borden</h3><p>Lizzie’s stepmother. A quarrel over family property had left bad feelings in the house.</p><div class="q">FOUND: GUEST ROOM</div></div>
-      </button>
-      <button class="flip reveal" aria-pressed="false">
-        <div class="face front"><span class="role w">WITNESS</span><div class="sil"></div><div class="name">Emma Borden</div><div class="tap">OPEN FILE ↻</div></div>
-        <div class="face back"><h3>Emma Borden</h3><p>Lizzie’s older sister, out of town on the day of the murders and loyal to Lizzie through the trial.</p><div class="q">ALIBI: OUT OF TOWN</div></div>
+        <div class="face front"><span class="role w">FAMILY</span><div class="sil"></div><div class="name">Emma Borden</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Emma Borden</h3><p>Lizzie’s older sister. She was visiting friends in Fairhaven the morning of the murders and stood by Lizzie through the arrest and trial.</p></div>
       </button>
       <button class="flip reveal" aria-pressed="false">
         <div class="face front"><span class="role w">WITNESS</span><div class="sil"></div><div class="name">Bridget Sullivan</div><div class="tap">OPEN FILE ↻</div></div>
-        <div class="face back"><h3>Bridget Sullivan</h3><p>The family’s maid, who was in the house that morning and became a key witness.</p><div class="q">LOCATION: IN THE HOUSE</div></div>
+        <div class="face back"><h3>Bridget Sullivan</h3><p>The Bordens’ 25-year-old Irish maid. She was washing windows outside and then resting upstairs during the killings, and later testified at the trial.</p></div>
       </button>
       <button class="flip reveal" aria-pressed="false">
-        <div class="face front"><span class="role w">PERSON OF INTEREST</span><div class="sil"></div><div class="name">John Morse</div><div class="tap">OPEN FILE ↻</div></div>
-        <div class="face back"><h3>John Morse</h3><p>The girls’ uncle, who stayed the night before and had an alibi that seemed almost too detailed.</p><div class="q">ALIBI: SUSPICIOUSLY GOOD</div></div>
+        <div class="face front"><span class="role d">DEFENSE</span><div class="sil"></div><div class="name">Andrew J. Jennings</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Andrew J. Jennings</h3><p>The family’s longtime lawyer. He defended Lizzie from the start, challenging court procedures and arguing against bias from the bench.</p></div>
+      </button>
+      <button class="flip reveal" aria-pressed="false">
+        <div class="face front"><span class="role s">PROSECUTION</span><div class="sil"></div><div class="name">Hosea Knowlton</div><div class="tap">OPEN FILE ↻</div></div>
+        <div class="face back"><h3>Hosea Knowlton</h3><p>The district attorney who led the prosecution. His case rested mostly on circumstantial evidence and Lizzie’s shifting statements.</p></div>
       </button>
     </div>
 
@@ -338,39 +345,42 @@
   <!-- ================= IV. QUOTES ================= -->
   <section id="quotes">
     <div class="label reveal">File IV</div>
-    <h2 class="reveal">Quotes from the Book</h2>
+    <h2 class="reveal">Quotes &amp; Analysis</h2>
     <div class="exhibits">
       <div class="exhibit reveal"><span class="tag">A</span>
-        <blockquote><span class="fill">[Paste quote #1 from the book here]</span></blockquote>
-        <footer>— Miller, p. <span class="fill">__</span> · Why it matters: <span class="fill">[one sentence]</span></footer>
+        <div class="focus">Suspense &amp; Diction · The crowd at the courthouse</div>
+        <blockquote><span class="fill">[Paste the exact quote from pp. 101–102 here: the crowd outside the station and courtroom, e.g. the doors “barred and guarded” or the crowd that “jostled for a chance to see”]</span></blockquote>
+        <footer>(Miller <span class="fill">__</span>)</footer>
+        <div class="analysis">
+          <p>Sarah Miller’s writing style blends historical research with the pacing of a thriller, using sharp, active diction to turn dry legal history into immediate drama. Words like <i>barred</i>, <i>guarded</i>, and <i>jostled</i> create a tense, claustrophobic atmosphere that mirrors both the physical crowd outside the courthouse and the pressure closing in on Lizzie Borden. Rather than summarizing events from a distant, academic tone, Miller uses crisp syntax and vivid imagery to place the reader right inside the room, showing how public spectacle and legal procedure collide in real time.</p>
+        </div>
       </div>
       <div class="exhibit reveal"><span class="tag">B</span>
-        <blockquote><span class="fill">[Paste quote #2 from the book here]</span></blockquote>
-        <footer>— Miller, p. <span class="fill">__</span> · Why it matters: <span class="fill">[one sentence]</span></footer>
-      </div>
-      <div class="exhibit reveal"><span class="tag">C</span>
-        <blockquote><span class="fill">[Paste quote #3 from the book here]</span></blockquote>
-        <footer>— Miller, p. <span class="fill">__</span> · Why it matters: <span class="fill">[one sentence]</span></footer>
+        <div class="focus">Character Tension &amp; Syntax · The arraignment</div>
+        <blockquote><span class="fill">[Paste the exact quote from pp. 103–105 here: Lizzie standing with Reverend Buck as Jennings raises his motion before Judge Blaisdell, e.g. how she looks “straight ahead” or gives her plea]</span></blockquote>
+        <footer>(Miller <span class="fill">__</span>)</footer>
+        <div class="analysis">
+          <p>In the courtroom scenes, Miller’s syntax shifts deliberately between measured legal language and brief, pointed observations that highlight human vulnerability beneath formal ritual. By contrasting official court procedure, like charges read aloud and formal pleas, with small physical details of Lizzie’s posture or voice, Miller invites readers to read between the lines of public composure. This stylistic balance is a hallmark of her nonfiction: it respects the historical record while keeping the psychological tension front and center.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= V. DISCUSS ================= -->
+  <!-- ================= V. RESPONSE ================= -->
   <section id="discuss">
     <div class="label reveal">File V</div>
-    <h2 class="reveal">Discussion Questions</h2>
+    <h2 class="reveal">Response to the Book</h2>
     <div class="sheet reveal">
       <span class="tape" aria-hidden="true"></span>
-      <ol class="questions">
-        <li>Miller never says outright whether Lizzie was guilty. Why might she have made that choice? By the end, what did you believe?</li>
-        <li>The jury was all men, and many people in 1893 believed that a “respectable” woman could not commit such a crime. How did ideas about gender and class shape the verdict?</li>
-        <li>Which piece of evidence did you find most convincing: the burned dress, the poison, the hatchet head or Lizzie’s changing stories? Which was weakest?</li>
-        <li>Newspapers across the country covered the case daily. How does the press coverage compare to the way true crime is covered today?</li>
-        <li>Lizzie was found not guilty but lived the rest of her life shunned by her town. Is a reputation a kind of verdict of its own?</li>
-        <li>If you were writing a book about this case, what would you do differently from Miller?</li>
-      </ol>
+      <h3 class="resp">Public Spectacle &amp; Judgment</h3>
+      <p>One of the most striking parts of reading about Lizzie’s arrest and arraignment is seeing how quickly public curiosity turns into a spectacle. Even before a trial decides guilt beyond a reasonable doubt, crowds gather, rumors circulate, and people project their own assumptions onto the accused, showing how easily emotion can outrun objective evidence.</p>
+      <h3 class="resp">Power &amp; Procedure in the Courtroom</h3>
+      <p>Watching the legal steps unfold, from inquest to arraignment and motions before a judge, reveals how much power rests in procedure, authority, and who gets heard first. In an era with strict social expectations around women and respectability, appearances and tone could carry almost as much weight in public opinion as hard facts.</p>
+      <div class="bigq">
+        <div class="label" style="margin:0 0 6px">Discussion Question</div>
+        <p>When high-profile cases unfold under intense public scrutiny and media attention, how can a legal system, and everyday people, separate genuine evidence from assumptions shaped by bias, reputation, or emotion?</p>
+      </div>
     </div>
-
   </section>
 
   <!-- ================= VI. MEDIA ================= -->
