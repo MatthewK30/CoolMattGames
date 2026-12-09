@@ -62,6 +62,7 @@
   h1 .ch.on{opacity:1}
   h1 .caret{display:inline-block;width:.08em;height:.85em;background:var(--blood-hi);margin-left:.06em;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
+  .byline{font:.85rem var(--type)!important;letter-spacing:.08em;color:var(--manila)!important;margin-top:-16px!important}
   .sub{font-style:italic;font-size:1.12rem;color:#cbbfa8;margin:0 0 26px;opacity:0;animation:fade .8s ease 2.2s forwards}
   .facts{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:fade .8s ease 2.5s forwards}
   .facts span{font:.78rem var(--type);letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(239,230,210,.35);padding:6px 10px;color:#d9cdb4}
@@ -190,7 +191,7 @@
 
 
   /* ============ MEDIA ============ */
-  .media{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .media{display:grid;grid-template-columns:1fr;gap:34px;max-width:820px}
   @media (max-width:820px){.media{grid-template-columns:1fr}}
   .reel{background:#1f1a15;border:1px solid #3a3027;padding:16px 16px 20px;box-shadow:0 24px 48px -18px rgba(0,0,0,.9)}
   .reel .head{display:flex;justify-content:space-between;align-items:center;font:.74rem var(--type);letter-spacing:.18em;color:var(--manila);margin-bottom:12px}
@@ -233,6 +234,7 @@
     <div class="case-no">CASE No. 1892-0804 <span>FALL RIVER, MASS.</span></div>
     <h1 id="title">The Borden Murders</h1>
     <p class="sub">Lizzie Borden and the Trial of the Century — by Sarah Miller</p>
+    <p class="sub byline">Website written and created by Aarush Gurram and Jake Walls</p>
     <div class="facts"><span>August 4, 1892</span><span>92 Second Street</span><span>Two victims · One suspect</span></div>
   </div>
   <div class="hero-photo">
@@ -352,7 +354,7 @@
         <blockquote>“Hundreds of people choked the platform, swarming so thickly around every car . . .”</blockquote>
         <footer>(Miller 108).</footer>
         <div class="analysis">
-          <p>Sarah Miller’s writing style blends historical research with the pacing of a thriller, using sharp, active diction to turn dry legal history into immediate drama. Verbs like <i>choked</i> and <i>swarming</i> make the crowd waiting for Lizzie’s train feel less like curious spectators and more like a force pressing in on her, creating a tense, claustrophobic atmosphere. Rather than summarizing events from a distant, academic tone, Miller places the reader right on the crowded platform, showing how quickly a legal case turned into a public spectacle.</p>
+          <p>Sarah Miller’s writing style blends historical research with the pacing of a thriller, using sharp, active diction to turn dry legal history into immediate drama. Verbs like <i>choked</i> and <i>swarming</i> make the crowd waiting for Lizzie’s train feel less like curious spectators and more like a force pressing in on her, creating a tense, claustrophobic atmosphere. Rather than summarizing events from a distant, academic tone, Miller places the reader right on the crowded platform, showing how quickly a legal case turned into a public spectacle. Even the jail Lizzie arrives at adds to the feeling of being trapped: it looks like a library or school, but its tall windows “were barred” (Miller 108).</p>
         </div>
       </div>
       <div class="exhibit reveal"><span class="tag">B</span>
@@ -360,7 +362,7 @@
         <blockquote>“‘<i>Not</i> guilty,’ she said, her emphasis lost on no one”</blockquote>
         <footer>(Miller 105).</footer>
         <div class="analysis">
-          <p>In the courtroom scenes, Miller’s syntax shifts between formal legal language and brief, pointed observations that reveal the person beneath the ritual. The clerk’s long, singsong questions are answered by Lizzie’s two-word plea, and Miller’s short closing phrase makes the moment land. By contrasting court procedure with small details of Lizzie’s voice, first low and then loud and clear, Miller invites readers to read between the lines of her composure while staying true to the historical record.</p>
+          <p>In the courtroom scenes, Miller’s syntax shifts between formal legal language and brief, pointed observations that reveal the person beneath the ritual. The clerk’s long, singsong questions are answered by Lizzie’s two-word plea. At first she answers “in her low voice,” and the elderly clerk does not even hear her, so she has to say it again (Miller 105). Miller’s short closing phrase makes that second plea land. By contrasting court procedure with small details of Lizzie’s voice, first low and then loud and clear, Miller invites readers to read between the lines of her composure while staying true to the historical record.</p>
         </div>
       </div>
     </div>
@@ -395,7 +397,8 @@
             allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <h3>Soundtrack: “Bad Reputation” by Joan Jett</h3>
-        <p>Lizzie walked out of the courtroom free, but Fall River never let her forget the accusation. Joan Jett’s defiant song is about not caring what everyone says about you, which fits the woman who stayed in her hometown until her death in 1927 while the whole town whispered (“Lizzie Borden Acquitted”).</p>
+        <p>Joan Jett’s “Bad Reputation” is a loud, fast punk-rock anthem about refusing to care what other people say about you. Its attitude fits Lizzie Borden after the trial. The jury found her not guilty, yet she chose to stay in Fall River, the same town that had gossiped about her and crowded around to stare, living there with her sister in a house called Maplecroft until her death in 1927 (“Lizzie Borden Acquitted”).</p>
+        <p>The song also matches how Lizzie carried herself in public. When reporters and curious crowds followed her to the Taunton jail, “Lizzie Borden did not flinch” (Miller 108), and at her arraignment she repeated her plea so firmly that her “emphasis [was] lost on no one” (Miller 105). After the trial she even began calling herself “Lizbeth” (“Lizzie Borden: A Real-Life”), as if deciding for herself who she would be instead of letting the town decide. Like the speaker of Jett’s song, Lizzie had a bad reputation she could not escape, so she lived with it on her own terms.</p>
       </div>
       <div class="reel reveal">
         <div class="head"><span>EXHIBIT · FILM</span><span class="rec">PLAY</span></div>
@@ -404,7 +407,8 @@
             allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <h3>Video: “Lizzie Borden: A Real-Life Axe Murderer” — Biographics</h3>
-        <p>This 18-minute documentary retells the case, from the Borden family’s tensions to the trial, and is a good refresher before the meeting.</p>
+        <p>This 18-minute documentary gives the historical background that Miller’s book builds on. It starts with the Borden family’s background and the relationships inside the household, then walks through the morning of August 4, 1892, the role of the maid Bridget Sullivan, the testimony of family friend Alice Russell, the June 1893 trial, and Lizzie’s life afterward (“Lizzie Borden: A Real-Life”). Alice Russell was the friend who saw Lizzie burning a blue dress that she claimed was covered in old paint (“Lizzie Borden Acquitted”).</p>
+        <p>The video helps explain why the case became a national sensation. In the 1890s, people held strict expectations of how a respectable woman should behave, and a Victorian-era jury could hardly believe that a 32-year-old Christian woman could commit such a violent crime (“Lizzie Borden Acquitted”). Newspapers across the country covered the trial closely, even reporting the moment Lizzie fainted in the courtroom (“Lizzie Borden Acquitted”). Watching the documentary alongside the book shows how much of the verdict depended on public opinion about who Lizzie was, not just on the evidence, which connects directly to the crowds and courtroom scenes Miller describes.</p>
       </div>
     </div>
   </section>
