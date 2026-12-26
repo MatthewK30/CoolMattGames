@@ -2,298 +2,186 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CoolMattGames — Play. Compete. Win.</title>
-  <meta name="description" content="A hub for games built by Matthew and friends. Free to play. No ads. No pay to win.">
-  <meta name="theme-color" content="#06070b">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CoolMattGames: free browser games</title>
+  <meta name="description" content="Free browser games made by Matthew and friends. No ads, no downloads. Pick one and play.">
+  <meta name="theme-color" content="#07070b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CoolMattGames">
+  <meta property="og:description" content="Free browser games made by Matthew and friends. Pick one and play.">
+  <meta property="og:url" content="https://coolmattgames.cool/">
+  <meta property="og:image" content="https://coolmattgames.cool/art/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="art/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>(function(){try{var t=localStorage.getItem('cmg-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}document.documentElement.classList.add('js');}());</script>
+  <script>(function(){var t;try{t=localStorage.getItem('cmg-theme')}catch(e){}if(t==='light')document.documentElement.setAttribute('data-theme','light');document.documentElement.classList.add('js')}())</script>
 </head>
 <body>
 
-<!-- ─────── AMBIENT LAYERS ─────── -->
 <canvas id="aurora" aria-hidden="true"></canvas>
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor-glow" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
 
-<!-- ─────── INTRO ─────── -->
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-inner">
-    <div class="intro-mark">M</div>
-    <div class="intro-word"><span>COOL</span><span class="r">MATT</span><span>GAMES</span></div>
-    <div class="intro-bar"><i></i></div>
-    <div class="intro-count" id="intro-count">000</div>
-  </div>
-</div>
+<svg hidden aria-hidden="true">
+  <defs>
+    <g id="i-play"><path d="M7 4.6v14.8a1.2 1.2 0 0 0 1.85 1l11.3-7.4a1.2 1.2 0 0 0 0-2L8.85 3.6A1.2 1.2 0 0 0 7 4.6z" fill="currentColor" stroke="none"/></g>
+    <g id="i-dice"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><g fill="currentColor" stroke="none"><circle cx="8.4" cy="8.4" r="1.6"/><circle cx="15.6" cy="8.4" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8.4" cy="15.6" r="1.6"/><circle cx="15.6" cy="15.6" r="1.6"/></g></g>
+    <g id="i-search"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g>
+    <g id="i-moon"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2z"/></g>
+    <g id="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g>
+    <g id="i-all"><rect x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="7" height="7" rx="2"/><rect x="13.500" y="13.500" width="7" height="7" rx="2"/></g>
+    <g id="i-friends"><circle cx="8.500" cy="8" r="3.600"/><path d="M2.500 19.500c0-3.600 2.600-5.700 6-5.700s6 2.100 6 5.700"/><path d="M15 4.800a3.600 3.600 0 0 1 0 6.500M17.600 14.300c2.400.7 3.900 2.500 3.900 5.200"/></g>
+    <g id="i-solo"><circle cx="12" cy="8" r="4"/><path d="M4.800 20.200c0-4 3-6.200 7.200-6.200s7.200 2.200 7.200 6.200"/></g>
+    <g id="i-sports"><circle cx="12" cy="12" r="8.700"/><path d="M12 3.300v17.400M3.300 12h17.400M5.900 5.800c3.600 3.500 3.600 8.900 0 12.400M18.100 5.800c-3.600 3.500-3.600 8.900 0 12.400"/></g>
+    <g id="i-racing"><path d="M5 21V3.500"/><path d="M5 4.500h14.500l-2.700 4.700 2.700 4.800H5"/><path d="M9.800 4.500V14M14.600 4.500V14M5 9.200h11.800"/></g>
+    <g id="i-action"><path d="M13.200 2.800 4.800 13.400h6l-1 7.800 8.400-10.600h-6z"/></g>
+    <g id="i-brain"><path d="M9 17.500c0-2-3-3.200-3-7.300a6 6 0 0 1 12 0c0 4.100-3 5.300-3 7.300zM9.500 21h5"/></g>
+    <g id="i-info"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.800" r="1.400" fill="currentColor" stroke="none"/><path d="M12 11.500v5"/></g>
+    <g id="i-back"><path d="M20 12H4.500M11 5.500 4.500 12l6.500 6.500"/></g>
+    <g id="i-link"><path d="M10 14a4.300 4.300 0 0 0 6.100 0l3.200-3.200a4.300 4.300 0 0 0-6.100-6.100L12 5.900"/><path d="M14 10a4.300 4.300 0 0 0-6.100 0l-3.200 3.200a4.300 4.300 0 0 0 6.100 6.100l1.200-1.200"/></g>
+    <g id="i-full"><path d="M4 9V5.500A1.500 1.500 0 0 1 5.500 4H9M15 4h3.500A1.500 1.500 0 0 1 20 5.500V9M20 15v3.500a1.500 1.500 0 0 1-1.500 1.500H15M9 20H5.500A1.500 1.500 0 0 1 4 18.500V15"/></g>
+    <g id="i-close"><path d="M6 6l12 12M18 6 6 18"/></g>
+    <g id="i-github"><path fill="currentColor" stroke="none" d="M12 2C6.480 2 2 6.480 2 12.020c0 4.420 2.870 8.180 6.840 9.500.5.090.68-.22.68-.48v-1.700c-2.780.6-3.370-1.340-3.370-1.340-.45-1.160-1.110-1.470-1.110-1.470-.91-.62.070-.6.070-.6 1 .07 1.530 1.030 1.530 1.030.89 1.530 2.340 1.090 2.910.83.090-.65.350-1.090.64-1.340-2.220-.25-4.560-1.110-4.560-4.950 0-1.090.39-1.990 1.030-2.690-.1-.25-.45-1.270.1-2.650 0 0 .84-.27 2.750 1.030a9.560 9.560 0 0 1 5 0c1.910-1.300 2.750-1.030 2.750-1.030.55 1.380.2 2.400.1 2.650.64.7 1.030 1.600 1.030 2.690 0 3.850-2.340 4.700-4.570 4.940.36.310.68.920.68 1.850v2.750c0 .27.18.58.69.48A10.020 10.020 0 0 0 22 12.020C22 6.480 17.520 2 12 2z"/></g>
+  </defs>
+</svg>
 
-<header id="site-header">
-  <a href="#" class="logo" aria-label="CoolMattGames home">
-    <span class="logo-mark">M</span>
-    <span class="logo-word"><span class="cool">Cool</span><span class="matt">Matt</span><span class="games">Games</span></span>
-  </a>
-  <nav>
-    <a href="#games"><i>01</i>GAMES</a>
-    <a href="#about"><i>02</i>CREW</a>
-    <a href="https://github.com/MatthewK30/CoolMattGames" target="_blank" rel="noopener"><i>03</i>SOURCE</a>
+<a class="skip" href="#games">Skip to games</a>
+
+<header class="top">
+  <a href="#top" class="logo" aria-label="CoolMattGames home"><span class="logo-mark">M</span><span class="logo-word">Cool<b>Matt</b>Games</span></a>
+  <nav aria-label="Main">
+    <a href="#games">Games</a>
+    <a href="#crew">Crew</a>
   </nav>
-  <div class="header-tools">
-    <div class="online-pill" title="Players on the site right now">
-      <div class="online-dot"></div>
-      <span class="num" id="player-count">--</span>
-      <span class="lbl">ONLINE</span>
-    </div>
-    <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode">
-      <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="5"/>
-        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-      </svg>
-    </button>
-    <a href="https://github.com/MatthewK30" target="_blank" rel="noopener" class="icon-btn gh-btn" aria-label="GitHub">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-      </svg>
-    </a>
-    <button class="icon-btn admin-portal-btn" id="admin-portal-btn" aria-label="Admin portal">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 21a8 8 0 0 0-16 0"/>
-        <circle cx="12" cy="7" r="4"/>
-      </svg>
-    </button>
-  </div>
+  <button class="round" id="theme-toggle" type="button" aria-label="Switch between light and dark"><svg class="ic sun" viewBox="0 0 24 24"><use href="#i-sun"/></svg><svg class="ic moon" viewBox="0 0 24 24"><use href="#i-moon"/></svg></button>
 </header>
 
-<main>
-
-  <!-- ─────── HERO ─────── -->
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-left">
-        <div class="hero-kicker">
-          <span class="kicker-dot"></span>
-          <span>INDIE ARCADE · <i class="kicker-est" style="font-style:normal">EST. 2025 · </i><b id="kicker-games">--</b> GAMES LIVE</span>
-        </div>
-        <h1 class="hero-title" aria-label="Play. Compete. Win.">
-          <span class="line" data-split>PLAY.</span>
-          <span class="line outline" data-split>COMPETE.</span>
-          <span class="line accent" data-split>WIN.</span>
-        </h1>
-        <p class="hero-sub">
-          Games built from scratch by Matthew and friends.
-          Browser-native. No ads, no pay-to-win, no install.
-          Pick one and start playing.
-        </p>
-        <div class="hero-actions">
-          <a href="#games" class="btn-primary magnetic">
-            <span>BROWSE GAMES</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-          <a href="#about" class="btn-ghost magnetic"><span>MEET THE CREW</span></a>
-        </div>
-
-        <div class="stat-strip">
-          <div class="stat">
-            <div class="stat-num" id="stat-games">--</div>
-            <div class="stat-lbl">Games Live</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num live" id="stat-online">--</div>
-            <div class="stat-lbl">Players Right Now</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num" id="stat-visits">--</div>
-            <div class="stat-lbl">Lifetime Visits</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">$0</div>
-            <div class="stat-lbl">Forever</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-right">
-        <div class="spot-label">
-          <span>FEATURED</span>
-          <span class="spot-index" id="spot-index">01 / 04</span>
-        </div>
-        <a href="#games" class="spotlight tilt" id="spotlight" aria-label="Featured game">
-          <div class="spot-progress"><i></i></div>
-          <!-- slides injected here -->
-        </a>
-        <div class="spot-dots" id="spot-dots"></div>
-      </div>
+<main id="top">
+  <section class="hero" id="hero" aria-label="Welcome">
+    <div class="hero-copy">
+      <h1 aria-label="Your move."><span aria-hidden="true"><i>Your</i></span> <span aria-hidden="true"><i>move.</i></span></h1>
+      <p><span id="game-count">Free browser games</span>, built by friends.</p>
+      <button class="btn" id="surprise" type="button"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dice"/></svg>Shuffle</button>
     </div>
-
-    <a href="#games" class="scroll-cue" aria-label="Scroll to games">
-      <span>SCROLL</span><i></i>
-    </a>
+    <div class="pile" id="pile" aria-hidden="true"></div>
   </section>
 
-  <!-- ─────── TICKER ─────── -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="ticker-track"></div>
-  </div>
-
-  <!-- ─────── GAMES ─────── -->
-  <section class="section" id="games">
-    <div class="section-head" data-reveal>
-      <span class="section-num">01 / LIBRARY</span>
-      <h2 class="section-title">All <span class="accent">Games</span></h2>
-      <span class="section-sub" id="games-count">— loading library</span>
+  <section class="wrap" id="games" aria-label="Games">
+    <div class="recent" id="recent" hidden></div>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Filter games"></div>
+      <label class="search"><svg class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search" aria-label="Search games" autocomplete="off" spellcheck="false"></label>
     </div>
-
-    <div class="filters-wrap" data-reveal>
-      <div class="filters" id="filters"></div>
-    </div>
-
-    <div class="games-grid" id="games-grid"></div>
+    <div class="grid" id="games-grid"></div>
+    <p class="sr" id="games-status" role="status"></p>
+    <div class="empty" id="empty" hidden><img src="art/joystick.webp" alt="" width="180" height="180"><p>No games match that.</p><button class="btn" id="clear" type="button">Show all games</button></div>
   </section>
 
-  <!-- ─────── ABOUT ─────── -->
-  <section class="section" id="about">
-    <div class="section-head" data-reveal>
-      <span class="section-num">02 / CREW</span>
-      <h2 class="section-title">About <span class="accent">/</span> Credits</h2>
-    </div>
-
-    <p class="statement" id="statement">
-      CoolMattGames is a hub for independent browser games built by Matthew Khardalian and a rotating crew of friends. Every game here was made from scratch: handwritten engines, real-time multiplayer, custom art.
-    </p>
-
-    <div class="about-grid">
-      <div class="pillars" data-reveal>
-        <div class="pillar">
-          <span class="pillar-num">01</span>
-          <div class="pillar-title">Free to play</div>
-          <p>No ads. No pay-to-win. No accounts. Open a tab, hit play, see how far you get.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-num">02</span>
-          <div class="pillar-title">Built from scratch</div>
-          <p>Custom engines, netcode and art. Nothing off a template.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-num">03</span>
-          <div class="pillar-title">Always shipping</div>
-          <p>New drops land regularly as the crew ships.</p>
-        </div>
-      </div>
-
-      <div class="creator-cards" id="creator-cards"></div>
-    </div>
+  <section class="wrap crew" id="crew" aria-labelledby="crew-title">
+    <h2 id="crew-title">The crew</h2>
+    <p>CoolMattGames is built by Matthew Khardalian and friends. Pick a name to see their games.</p>
+    <div class="people" id="creator-cards"></div>
   </section>
-
 </main>
 
-<footer>
-  <a href="#" class="foot-mega" aria-label="Back to top">
-    <span>COOLMATTGAMES</span>
-  </a>
-  <div class="foot-row">
-    <div class="foot-tag">
-      © 2026 <span class="accent">CoolMattGames</span> — Built by Matthew Khardalian
-    </div>
-    <div class="foot-links">
-      <a href="https://github.com/MatthewK30/CoolMattGames" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="#about">About</a>
-      <a href="#games">Games</a>
-    </div>
-  </div>
+<footer class="wrap foot">
+  <span>© 2026 CoolMattGames</span>
+  <span id="foot-stats"></span>
+  <span class="foot-links"><a href="https://github.com/MatthewK30/CoolMattGames" target="_blank" rel="noopener">Source</a><button type="button" id="admin-portal-btn">Admin</button></span>
 </footer>
 
-<!-- ─────── GAME OVERLAY ─────── -->
-<div class="game-overlay" id="game-overlay">
-  <div class="game-loading" id="game-loading">
-    <div class="game-loading-name" id="game-loading-name"></div>
-    <div class="game-loading-bar"><i></i></div>
-    <div class="game-loading-lbl">LOADING</div>
+<!-- Game info -->
+<dialog class="sheet" id="info" aria-labelledby="info-title">
+  <button class="round sheet-x" type="button" id="info-close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  <div class="sheet-art" id="info-art"></div>
+  <div class="sheet-body">
+    <h2 id="info-title"></h2>
+    <p class="sheet-meta" id="info-meta"></p>
+    <p class="sheet-line" id="info-line"></p>
+    <details id="info-more"><summary>More about this game</summary><p id="info-desc"></p></details>
+    <div class="sheet-act"><button class="btn" type="button" id="info-play"><svg class="ic" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</button><button class="btn quiet" type="button" id="info-share"><svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg><span>Copy link</span></button></div>
   </div>
-  <iframe id="game-frame" src="" allowfullscreen allow="pointer-lock; fullscreen; autoplay; gamepad"></iframe>
-  <button class="game-overlay-close" id="game-overlay-close" aria-label="Close game">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    <span>EXIT</span>
-  </button>
-  <div class="game-overlay-watermark">coolmattgames.cool</div>
+</dialog>
+
+<!-- Game player -->
+<div class="player" id="game-overlay" role="dialog" aria-modal="true" aria-labelledby="player-name" hidden>
+  <div class="player-bar">
+    <button type="button" id="game-overlay-close"><svg class="ic" viewBox="0 0 24 24"><use href="#i-back"/></svg>Games</button>
+    <strong id="player-name"></strong>
+    <span><button type="button" id="player-share" aria-label="Copy link to this game" title="Copy link"><svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg></button><button type="button" id="player-full" aria-label="Full screen" title="Full screen"><svg class="ic" viewBox="0 0 24 24"><use href="#i-full"/></svg></button></span>
+  </div>
+  <div class="player-stage" id="player-stage">
+    <div class="player-load" id="player-load"><img id="player-art" alt="" width="220" height="220"><i><b></b></i><p id="player-slow" hidden>Still loading. <a id="player-tab" target="_blank" rel="noopener">Open it in a new tab</a></p></div>
+  </div>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <!-- ─────── ADMIN LOGIN ─────── -->
 <div class="modal-overlay" id="admin-login-overlay" hidden>
   <div class="modal">
-    <div class="modal-title">ADMIN PORTAL</div>
-    <div class="modal-sub">Enter the admin password to manage the library.</div>
+    <div class="modal-title">Admin</div>
+    <div class="modal-sub">Enter the admin password.</div>
     <form id="admin-login-form" autocomplete="off">
       <div class="form-field">
-        <label class="form-label" for="admin-password">PASSWORD <span class="form-req">*</span></label>
+        <label class="form-label" for="admin-password">Password <span class="form-req">*</span></label>
         <input class="form-input" id="admin-password" type="password" autocomplete="current-password" required>
       </div>
       <div class="form-error" id="admin-login-error" hidden>Wrong password.</div>
       <div class="form-actions">
-        <button type="submit" class="btn-modal-submit">LOGIN</button>
-        <button type="button" class="btn-modal-cancel" id="admin-login-cancel">CANCEL</button>
+        <button type="submit" class="btn-modal-submit">Log in</button>
+        <button type="button" class="btn-modal-cancel" id="admin-login-cancel">Cancel</button>
       </div>
     </form>
   </div>
 </div>
 
-<!-- ─────── ADMIN DASHBOARD ─────── -->
+<!-- ─────── Manage games ─────── -->
 <div class="modal-overlay" id="admin-dashboard-overlay" hidden>
   <div class="modal admin-dashboard">
     <div class="admin-dashboard-head">
       <div>
-        <div class="modal-title">ADMIN DASHBOARD</div>
-        <div class="modal-sub">Add, edit, and remove games from the Gist-backed library.</div>
+        <div class="modal-title">Manage games</div>
+        <div class="modal-sub">Add, edit or remove games.</div>
       </div>
-      <button type="button" class="btn-modal-cancel" id="admin-logout">LOGOUT</button>
+      <button type="button" class="btn-modal-cancel" id="admin-logout">Log out</button>
     </div>
     <div class="admin-dashboard-actions">
-      <button type="button" class="btn-modal-cancel" id="admin-precompute-covers">PRECOMPUTE COVERS</button>
+      <button type="button" class="btn-modal-cancel" id="admin-precompute-covers">Make missing covers</button>
     </div>
 
     <div class="admin-dashboard-grid">
       <form id="admin-game-form" autocomplete="off" class="admin-game-form">
         <input id="admin-game-id" type="hidden">
-        <div class="admin-form-state" id="admin-form-state">ADDING NEW GAME</div>
+        <div class="admin-form-state" id="admin-form-state">Add a game</div>
         <div class="form-field">
-          <label class="form-label" for="admin-name">NAME <span class="form-req">*</span></label>
+          <label class="form-label" for="admin-name">Name <span class="form-req">*</span></label>
           <input class="form-input" id="admin-name" type="text" required maxlength="60">
         </div>
         <div class="form-field">
-          <label class="form-label" for="admin-desc">DESCRIPTION <span class="form-req">*</span></label>
-          <textarea class="form-input" id="admin-desc" rows="3" required maxlength="180"></textarea>
+          <label class="form-label" for="admin-desc">Description <span class="form-req">*</span></label>
+          <textarea class="form-input" id="admin-desc" rows="3" required maxlength="3000"></textarea>
         </div>
         <div class="form-field">
-          <label class="form-label" for="admin-url">URL <span class="form-req">*</span></label>
+          <label class="form-label" for="admin-url">Link <span class="form-req">*</span></label>
           <input class="form-input" id="admin-url" type="text" required>
         </div>
         <div class="form-field">
-          <label class="form-label" for="admin-creator">CREATOR <span class="form-req">*</span></label>
+          <label class="form-label" for="admin-creator">Made by <span class="form-req">*</span></label>
           <input class="form-input" id="admin-creator" type="text" required maxlength="40">
         </div>
         <div class="form-field">
-          <label class="form-label" for="admin-tags">TAGS</label>
+          <label class="form-label" for="admin-tags">Tags</label>
           <input class="form-input" id="admin-tags" type="text" placeholder="MULTIPLAYER, FPS, ARCADE">
         </div>
         <div class="form-error" id="admin-save-error" hidden>Could not save changes.</div>
         <div class="form-actions">
-          <button type="submit" class="btn-modal-submit" id="admin-submit">ADD GAME</button>
-          <button type="button" class="btn-modal-cancel" id="admin-reset-form">CLEAR</button>
+          <button type="submit" class="btn-modal-submit" id="admin-submit">Add game</button>
+          <button type="button" class="btn-modal-cancel" id="admin-reset-form">Clear</button>
         </div>
       </form>
 
       <div class="admin-list-panel">
-        <div class="admin-list-title">EXISTING GAMES</div>
+        <div class="admin-list-title">On the site</div>
         <div class="admin-game-list" id="admin-game-list"></div>
       </div>
     </div>
@@ -301,7 +189,11 @@
 </div>
 
 <script src="games.js"></script>
-<script src="fx.js"></script>
-<script src="app.js"></script>
+<script src="catalog.js"></script>
+<script src="vendor/matter.min.js" defer></script>
+<script src="hulls.js" defer></script>
+<script src="glow.js" defer></script>
+<script src="toys.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

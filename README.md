@@ -4,24 +4,38 @@ A hub for games built by Matthew and friends. Free to play. No ads. No pay to wi
 
 ## Adding Your Game
 
-1. Fork or clone this repo
-2. Open `public/games.js`
-3. Append your game object to the `GAMES` array:
+1. Add it to `public/games.js` (or use Admin in the site footer):
 
 ```js
 {
-  id: 'my-game',
-  name: 'MY GAME NAME',
-  description: 'One sentence about your game.',
-  url: 'https://your-game.vercel.app/',
+  id: 'your-game',
+  name: 'YOUR GAME',
+  description: 'What it is.',
+  url: 'https://...',
   creator: 'YOUR NAME',
-  tags: ['MULTIPLAYER', 'ACTION'],
-  color: '#your-accent-color',
+  tags: ['MULTIPLAYER', 'ARCADE'],
+  color: '#hex',
   featured: false
 }
 ```
 
-4. Open a pull request — no backend needed, pure frontend.
+2. Optional: give it a look in `public/catalog.js` (short name, player count, colour, 3D art).
+   Without an entry it uses its captured cover and gets its filters from its tags.
+
+## How the site is put together
+
+| File | Job |
+|---|---|
+| `public/games.js` | Which games exist (merged with the admin list) |
+| `public/catalog.js` | How each game looks on the site |
+| `public/app.js` | Cards, filters, search, info panel, player, theme, admin |
+| `public/toys.js` | The objects floating around the headline (matter.js physics) |
+| `public/hulls.js` | Generated outlines of those objects for the physics |
+| `public/glow.js` | The moving light behind the page; takes the colour of the game you point at |
+| `public/art`, `public/shots` | 3D renders and gameplay pictures (WebP) |
+| `scripts/art` | Blender models for the 3D art. `blender -b --factory-startup -P scripts/art/toys.py -- OUT_DIR all 640 128` writes the images and outlines |
+
+Each game has its own link, such as `/#/tour-golf`.
 
 ## Running Locally
 

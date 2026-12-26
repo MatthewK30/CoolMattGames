@@ -122,6 +122,17 @@ async function checkCovers() {
   }
 }
 
+app.set('trust proxy', 1)
+app.use((req, res, next) => {
+  res.set('X-Content-Type-Options', 'nosniff')
+  res.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  res.set('Content-Security-Policy', "frame-ancestors 'self'")
+  next()
+})
+// Art and fonts rarely change; the page, code and covers are always checked for updates
+for (const dir of ['art', 'shots', 'fonts', 'vendor']) {
+  app.use('/' + dir, express.static(path.join(__dirname, 'public', dir), { maxAge: '1d' }))
+}
 app.use(express.static(path.join(__dirname, 'public')))
 app.use(express.json())
 
@@ -199,8 +210,11 @@ function signAdminNonce(nonce) {
   return crypto.createHmac('sha256', ADMIN_TOKEN_SECRET).update(nonce).digest('hex')
 }
 
+// Tokens start with their expiry time, which is covered by the signature
+const ADMIN_SESSION_MS = 12 * 60 * 60 * 1000
+
 function makeAdminToken() {
-  const nonce = crypto.randomBytes(24).toString('hex')
+  const nonce = (Date.now() + ADMIN_SESSION_MS).toString(36) + '-' + crypto.randomBytes(24).toString('hex')
   return nonce + '.' + signAdminNonce(nonce)
 }
 
@@ -208,7 +222,9 @@ function isAdminToken(token) {
   if (!token || typeof token !== 'string') return false
   const parts = token.split('.')
   if (parts.length !== 2 || !parts[0] || !parts[1]) return false
-  return safeEqual(parts[1], signAdminNonce(parts[0]))
+  if (!safeEqual(parts[1], signAdminNonce(parts[0]))) return false
+  const dash = parts[0].indexOf('-')
+  return dash > 0 && parseInt(parts[0].slice(0, dash), 36) > Date.now()
 }
 
 function requireAdmin(req, res, next) {
@@ -240,9 +256,27 @@ function upsertGame(games, game) {
   else games[index] = game
 }
 
+if (!process.env.ADMIN_PASSWORD_HASH || !process.env.ADMIN_TOKEN_SECRET) {
+  console.warn('SECURITY: set ADMIN_PASSWORD_HASH and ADMIN_TOKEN_SECRET. The built-in fallback hash is public in this repo.')
+}
+
+// Ten wrong passwords per address, then a 15 minute wait. Kept in memory, so on
+// Vercel it slows guessing down rather than stopping it.
+const loginFails = new Map()
+const LOGIN_WINDOW = 15 * 60 * 1000
+
 app.post('/api/admin/login', (req, res) => {
+  const now = Date.now()
+  for (const [ip, f] of loginFails) if (now - f.since > LOGIN_WINDOW) loginFails.delete(ip)
+  const fails = loginFails.get(req.ip) || { n: 0, since: now }
+  if (fails.n >= 10) return res.status(429).json({ error: 'Too many tries' })
   const password = typeof req.body?.password === 'string' ? req.body.password : ''
-  if (!safeEqual(hashPassword(password), ADMIN_PASSWORD_HASH)) return res.status(401).json({ error: 'Wrong password' })
+  if (!safeEqual(hashPassword(password), ADMIN_PASSWORD_HASH)) {
+    fails.n++
+    loginFails.set(req.ip, fails)
+    return res.status(401).json({ error: 'Wrong password' })
+  }
+  loginFails.delete(req.ip)
   res.json({ token: makeAdminToken() })
 })
 
@@ -266,7 +300,7 @@ app.post('/api/custom-games/precompute-covers', requireAdmin, async (req, res) =
 app.post('/api/custom-games', requireAdmin, async (req, res) => {
   try {
     const game = req.body
-    if (!game?.id || !/^[a-z0-9-]+$/i.test(game.id) || !game?.name || !game?.url) return res.status(400).json({ error: 'Missing fields' })
+    if (!game?.id || !/^[a-z0-9-]+$/i.test(game.id) || !game?.name || !/^https?:\/\//i.test(game?.url || '')) return res.status(400).json({ error: 'Missing fields' })
     delete game.color
     delete game.removed
     const coverCaptured = await updateGameCover(game)
@@ -281,7 +315,7 @@ app.post('/api/custom-games', requireAdmin, async (req, res) => {
 app.put('/api/custom-games/:id', requireAdmin, async (req, res) => {
   try {
     const game = req.body
-    if (!/^[a-z0-9-]+$/i.test(req.params.id) || !game?.name || !game?.url) return res.status(400).json({ error: 'Missing fields' })
+    if (!/^[a-z0-9-]+$/i.test(req.params.id) || !game?.name || !/^https?:\/\//i.test(game?.url || '')) return res.status(400).json({ error: 'Missing fields' })
     const games = await readGames()
     const existing = games.find(g => g && g.id === req.params.id) || loadLocalGames().find(g => g.id === req.params.id)
     delete game.removed
