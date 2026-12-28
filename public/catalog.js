@@ -31,6 +31,6 @@ const CATALOG = {
   'chess': { title: 'Chess', groups: ['brain'], bg: '#8fa2ff', art: 'chess' },
   'tokyo-drift': { title: 'Tokyo Drift', groups: ['racing'], bg: '#ff4a2b', art: 'tokyo-drift', size: 1.05 },
   '2stepsaheadpb': { title: '2 Steps Ahead', line: '3D paintball on six maps. Room code, squad up, eliminate them all.', players: '1–4 players', groups: ['friends', 'solo', 'action'], bg: '#c6ff1f', art: '2stepsaheadpb', shot: '2stepsaheadpb', scene: true, size: 1.15,
-    desc: '3D paintball for up to four players online, or solo against bots. Fight 1v1 or 2v2 on six maps, in Elimination or Search and Destroy. Create a room and send your friends the code or link.',
+    desc: '3D paintball for up to four players online, or solo against bots. Fight 1v1 or 2v2 on six maps, in Elimination or Search and Destroy. Aim down a red dot sight, land the shot and watch the replay. Create a room and send your friends the code or link.',
     moved: ['https://2steps-ahead-paintball.vercel.app/', 'https://doublea-digital.github.io/2StepsAhead/'] }
 }
