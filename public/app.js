@@ -86,10 +86,11 @@ function dress(game) {
   var tags = (game.tags || []).join(' ').toUpperCase();
   var hash = 0;
   for (var i = 0; i < game.id.length; i++) hash = (hash * 31 + game.id.charCodeAt(i)) >>> 0;
-  var desc = String(game.description || '');
+  var desc = String(c.desc || game.description || '');
+  var url = c.moved && String(game.url).indexOf(c.moved[0]) === 0 ? c.moved[1] : game.url;
   var first = desc.split(/(?<=[.!?])\s/)[0] || '';
   return {
-    id: game.id, url: game.url, desc: desc, creator: String(game.creator || 'Unknown'),
+    id: game.id, url: url, desc: desc, creator: String(game.creator || 'Unknown'),
     title: c.title || game.name,
     line: c.line || first,
     players: c.players || '',
