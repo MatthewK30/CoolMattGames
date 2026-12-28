@@ -96,6 +96,7 @@ function dress(game) {
     groups: c.groups || TAG_GROUPS.filter(function (t) { return t[1].test(tags); }).map(function (t) { return t[0]; }),
     bg: c.bg || (/^#[0-9a-f]{6}$/i.test(game.color || '') ? game.color : PALETTE[hash % PALETTE.length]),
     art: c.art || 'joystick', hasArt: !!c.art, size: c.size,
+    scene: !!c.scene,
     shot: c.shot ? 'shots/' + c.shot + '.webp' : (game.coverImage || 'images/' + game.id + '-cover.png?v=' + (game.coverVersion || 1)),
     featured: !!game.featured,
     find: [game.name, c.title, game.creator, tags, (c.groups || []).join(' ')].join(' ').toLowerCase()

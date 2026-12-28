@@ -29,7 +29,7 @@ A hub for games built by Matthew and friends. Free to play. No ads. No pay to wi
 | `public/games.js` | Which games exist (merged with the admin list) |
 | `public/catalog.js` | How each game looks on the site |
 | `public/app.js` | Cards, filters, search, info panel, player, theme, admin |
-| `public/toys.js` | The objects floating around the headline (matter.js physics) |
+| `public/toys.js` | The home page stage: floating objects (matter.js) and the gameplay behind the headline |
 | `public/hulls.js` | Generated outlines of those objects for the physics |
 | `public/glow.js` | The moving light behind the page; takes the colour of the game you point at |
 | `public/art`, `public/shots` | 3D renders and gameplay pictures (WebP) |

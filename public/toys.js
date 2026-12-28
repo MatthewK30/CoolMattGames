@@ -12,6 +12,11 @@ window.CMGToys = (function () {
   var W = 0, H = 0, held = null, label, spin = 0, chosen = null;
   var aim = { x: 0, y: 0, tx: 0, ty: 0 };   // where the mouse is, -1 to 1: far objects follow it a little
 
+  // The stage on wide screens: x, y (0-1) and scale. Big ones sit close to you, small
+  // ones far back. In library order, so featured games get the best spots.
+  var STAGE = [[.095, .27, 1.62], [.91, .71, 1.62], [.885, .215, 1.3], [.125, .8, 1.3], [.57, .875, 1.18], [.405, .125, 1.1], [.738, .15, 1.02],
+    [.745, .87, 1], [.262, .85, .95], [.262, .14, .84], [.405, .88, .84], [.58, .12, .8], [.04, .545, .68], [.965, .445, .64]];
+
   function shape(id) { return (window.HULLS && HULLS[id]) || [[.1, .1], [.9, .1], [.9, .9], [.1, .9]]; }
 
   // Spots: a ring around the headline on wide screens, bands above and below it on phones
@@ -27,6 +32,10 @@ window.CMGToys = (function () {
         out.push({ x: W * (col + .5) / count, y: high ? top * y : H - bottom * y, s: s });
       }
       return out;
+    }
+    if (n <= STAGE.length) {
+      var base = Math.max(88, Math.min(W * .128, H * .245, 230));
+      return STAGE.slice(0, n).map(function (p) { return { x: W * p[0], y: H * p[1], s: base * p[2], near: p[2] }; });
     }
     var size = Math.max(96, Math.min(196, Math.sqrt(W * H * .3 / Math.max(10, n))));
     var rx = W / 2 - size * .62, ry = H / 2 - size * .56, len = [0], N = 360;
@@ -46,15 +55,17 @@ window.CMGToys = (function () {
     W = host.clientWidth; H = host.clientHeight;
     if (!M || !W || !toys.length) return;
     cancelAnimationFrame(raf); raf = 0; held = chosen = null; spin = 0;
+    if (label.toy) over(null);
     engine = M.Engine.create({ positionIterations: 6, velocityIterations: 4 });
     engine.gravity.y = 0;
     var at = spots(toys.length), n = toys.length;
     toys.forEach(function (t, i) {
-      var spot = at[(i * 5) % n] && n % 5 ? at[(i * 5) % n] : at[i];   // spread featured games around the ring
-      var s = t.s = Math.round(spot.s * t.size * (W < 760 ? 1 : [1.08, .9, 1, .84][i % 4]));
+      var spot = at[0].near || n % 5 === 0 ? at[i] : at[(i * 5) % n];   // spread featured games around the ring
+      var s = t.s = Math.round(spot.s * t.size * (W < 760 || spot.near ? 1 : [1.08, .9, 1, .84][i % 4]));
+      t.el.classList.toggle('far', spot.near < .9);
       var pts = shape(t.art).map(function (p) { return { x: p[0] * s, y: p[1] * s }; });
       var c = M.Vertices.centre(pts);
-      t.ox = c.x; t.oy = c.y; t.hx = spot.x; t.hy = spot.y; t.phase = i * 2.4; t.depth = .4 + (i * 7 % 10) / 10; t.lean = ((i * 3) % 7 - 3) * .045;
+      t.ox = c.x; t.oy = c.y; t.hx = spot.x; t.hy = spot.y; t.phase = i * 2.4; t.depth = spot.near ? spot.near * spot.near * .9 : .4 + (i * 7 % 10) / 10; t.lean = ((i * 3) % 7 - 3) * .045;
       // start well outside the frame and drift in
       var ax = spot.x - W / 2, ay = spot.y - H / 2;
       t.body = M.Bodies.fromVertices(W / 2 + ax * (reduced ? 1 : 1.9), H / 2 + ay * (reduced ? 1 : 2.1), [pts], { restitution: .5, friction: .02, frictionAir: 0, density: .001 });
@@ -114,12 +125,17 @@ window.CMGToys = (function () {
 
   function placeLabel(t) {
     var w = label.w, x = Math.max(10, Math.min(W - w - 10, t.body.position.x - w / 2));
-    var below = t.body.bounds.max.y + 14, y = below > H - 44 ? t.body.bounds.min.y - 50 : below;
+    var y = Math.min(t.body.bounds.max.y + 12, H - 44), h = host.getBoundingClientRect(), c = copy.getBoundingClientRect();
+    // never on top of the headline or the button
+    if (y + 38 > c.top - h.top && y < c.bottom - h.top && x + w > c.left - h.left && x < c.right - h.left) y = Math.max(4, t.body.bounds.min.y - 46);
     label.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
   }
   // Pointing at an object turns the page's light to its colour and dims the rest
-  function over(t) {
+  // `self` is the page doing it on its own while nobody is pointing at anything.
+  function over(t, self) {
+    hero.classList.toggle('auto', !!(t && self));
     if (label.toy === t) return;
+    backdrop(t);
     if (label.toy) label.toy.el.classList.remove('over');
     label.toy = t;
     label.el.classList.toggle('on', !!t);
@@ -128,6 +144,28 @@ window.CMGToys = (function () {
     CMGGlow.tint(t && t.tint);
     if (t) { t.el.classList.add('over'); label.el.textContent = t.title; label.w = label.el.offsetWidth; placeLabel(t); }
   }
+
+  // Gameplay behind the headline: two layers that crossfade
+  var layers = hero.querySelectorAll('.hero-shot span'), front = 0;
+  function backdrop(t) {
+    layers[front].classList.remove('on');
+    if (!t || !t.shot) return;
+    front = 1 - front;
+    var layer = layers[front], img = layer.firstChild;
+    layer.style.setProperty('--c', t.tint); layer.classList.toggle('soft', !t.scene);
+    if (img.getAttribute('src') !== t.shot) img.src = t.shot;
+    (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () { if (label.toy === t && layers[front] === layer) layer.classList.add('on'); });
+  }
+
+  // Left alone, the page shows off one game at a time
+  var turn = 0;
+  setInterval(function () {
+    if (reduced || !engine || !visible || paused || document.hidden || held || spin || chosen) return;
+    if (label.toy && !hero.classList.contains('auto')) return;
+    if (hero.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) return;
+    var able = toys.filter(function (t) { return t.scene; }).concat(toys.filter(function (t) { return !t.scene && t.shot; }));
+    if (able.length) over(able[turn++ % able.length], true);
+  }, 4200);
 
   function bind(t) {
     var grip = null, moved = 0, sx, sy, down = 0;
@@ -179,7 +217,7 @@ window.CMGToys = (function () {
       el.className = 'toy'; img.alt = ''; img.draggable = false; img.src = 'art/' + g.art + '.webp';
       el.style.setProperty('--c', g.bg); el.style.setProperty('--i', i);
       el.appendChild(img); host.appendChild(el);
-      var t = { id: g.id, art: g.art, title: g.title, tint: g.bg, size: g.size || 1, el: el };
+      var t = { id: g.id, art: g.art, title: g.title, tint: g.bg, shot: g.shot, scene: g.scene, size: g.size || 1, el: el };
       bind(t); return t;
     });
     host.appendChild(label.el);
@@ -192,7 +230,7 @@ window.CMGToys = (function () {
     var t = toys.find(function (x) { return x.id === id; });
     if (!t || !t.body || reduced || !visible) return done(null);
     var order = toys.filter(function (x) { return x !== t; }).sort(function () { return Math.random() - .5; }).slice(0, 8), i = 0;
-    spin = 1.5; hero.classList.add('spinning');
+    over(null); spin = 1.5; hero.classList.add('spinning');
     (function next() {
       if (i < order.length) { over(order[i]); i++; spin *= .9; return setTimeout(next, 55 + i * i * 2.4); }
       chosen = t; over(t); t.el.classList.add('chosen'); spin = .3;
